@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import WorkCard from '../components/WorkCard.astro';
+const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <section class="hero wrap">
+    <div class="copy">
+      {/* Placeholder headline. The same line is the subheader on the Work page. */}
+      <h1>Evidence for economics, energy, and education</h1>
+      <p>I'm Havala Hanson. I help researchers, foundations, and small teams design sound studies, make sense of their data, and build tools people can use.</p>
+      <div class="actions">
+        <a class="button" href="/contact/">Start a conversation</a>
+        <a class="button outline" href="/work/">See my work</a>
+      </div>
+    </div>
+    <div class="logo"><Logo /></div>
+  </section>
+
+  <section class="cedar" aria-labelledby="cedar-title">
+    <div class="wrap">
+      <div>
+        <h2 id="cedar-title">Cedar Press, by Lumecon</h2>
+        <p>Data and research on the money and decisions shaping Indian Country. I advise Lumecon on data governance, security, and research operations.</p>
+      </div>
+      <a class="button" href="https://cedarpress.ai/">Visit Cedar Press</a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title">Tools I'm building</h2>
+    <div class="grid">{apps.map((entry) => <WorkCard entry={entry} />)}</div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="help-title">
+    <h2 id="help-title">How I can help</h2>
+    <dl class="grid">
+      <div><dt>Study and evaluation design</dt><dd>Choose a design and sample that can answer your question before you spend the budget.</dd></div>
+      <div><dt>Analysis you can explain</dt><dd>Quantitative and qualitative work, with methods and limits stated plainly.</dd></div>
+      <div><dt>Data tools and visuals</dt><dd>Apps, maps, and charts that let other people use the evidence.</dd></div>
+    </dl>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; align-items: center; gap: var(--s6); padding-block: var(--s8); }
+  .copy > * + * { margin-top: var(--s5); }
+  .copy .actions { margin-top: var(--s6); }
+  .logo { display: none; }
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: 1fr auto; padding-block: var(--s9); }
+    .logo { display: block; }
+  }
+  .cedar { background: var(--soft); padding-block: var(--s7); }
+  .cedar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
+  .cedar p { margin-top: var(--s3); }
+  dl { margin-bottom: 0; }
+  dt { font: 600 1.5rem/1.25 var(--serif); }
+  dd { margin: var(--s2) 0 0; color: var(--text-2); }
+</style>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const pubs = (await getCollection('publications')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
+---
+<Base title="Publications" description="Articles and reports by Havala Hanson on education, energy, and economics.">
+  <div class="wrap">
+    <div class="page-head"><h1>Publications</h1></div>
+    {years.map((year) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <ul>
+          {pubs.filter((p) => p.data.year === year).map(({ data }) => (
+            <li>
+              <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
+              <p>{data.authors}</p>
+              <p class="small muted">{data.venue}. Topic: {data.topic.toLowerCase()}.{data.note && ` ${data.note}`}</p>
+              {!data.url && <p class="small"><a href="/contact/">Contact me to talk about this project</a></p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  section { display: grid; gap: var(--s4); padding-block: var(--s6); border-top: 1px solid var(--border-deco); }
+  ul { list-style: none; padding: 0; display: grid; gap: var(--s6); }
+  li > * + * { margin-top: var(--s2); }
+  h3 { font-size: 1.5rem; text-wrap: pretty; }
+  @media (min-width: 56rem) { section { grid-template-columns: 10rem 1fr; } }
+</style>

@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const entries = await getCollection('work', (e) => Boolean(e.body?.trim()));
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, summary, label, url, linkLabel } = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={title} description={summary}>
+  <article class="wrap">
+    <div class="page-head stack">
+      <h1>{title}</h1>
+      <p class="muted">{label}</p>
+    </div>
+    <div class="stack"><Content /></div>
+    {url && <p class="out"><a class="button" href={url}>{linkLabel ?? `Visit ${title}`}</a></p>}
+  </article>
+</Base>
+<style>.out { margin-top: var(--s6); }</style>

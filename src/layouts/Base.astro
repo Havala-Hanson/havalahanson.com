@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { nav, site } from '../site';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.title} | Economics, energy, education`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#faf5eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#211a20" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip button" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="name" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map(({ href, label }) => (
+              <li><a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap bar small muted">
+        <p>© {new Date().getFullYear()} {site.title}</p>
+        <a href={site.github}>GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { border-bottom: 1px solid var(--border-deco); }
+  footer { border-top: 1px solid var(--border-deco); margin-top: var(--s8); }
+  main:focus { outline: none; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s6); padding-block: var(--s3); }
+  .name, nav a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .name { font: 700 1.5rem/1.25 var(--serif); text-decoration: none; }
+  .name, .name:visited, nav a, nav a:visited { color: var(--text); }
+  ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; padding: 0; }
+  nav a { font: 600 1rem/1.25 var(--sans); text-decoration: none; }
+  nav a:hover, .name:hover { text-decoration: underline; }
+  nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
+  footer a, footer a:visited { color: var(--link); }
+</style>

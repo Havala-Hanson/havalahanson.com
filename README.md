@@ -1,2 +1,29 @@
-# havalawebsite
-This project builds a website with the main purpose of storing documents and providing context about those documents.
+# havalahanson.com
+
+Source for [havalahanson.com](https://havalahanson.com), the portfolio of Havala Hanson, Ph.D.: apps, publications, and contact details. Built with [Astro](https://astro.build).
+
+## Run it locally
+
+Requires Node 22.23.4 or later.
+
+```
+npm install
+npm run dev
+```
+
+`npm run build` type-checks the project and writes the site to `dist/`.
+
+## Update content
+
+| To change | Edit |
+|---|---|
+| Apps and projects | `src/content/work/`, one Markdown file each |
+| Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
+| Contact email, form, navigation | `src/site.ts` |
+| Colors, type, spacing | `src/styles/global.css` |
+
+A work entry with body text gets its own page. Without it, the entry appears only as a card.
+
+## License
+
+The code is under the [MIT License](LICENSE). The writing, publications, and images are © Havala Hanson, all rights reserved, unless noted otherwise.

@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  --bg: #faf5eb;
+  --surface: #ffffff;
+  --soft: #f4e6e2;
+  --text: #302320;
+  --text-2: #5c4a45;
+  --accent: #76263e;
+  --accent-hover: #5e1d31;
+  --on-accent: #ffffff;
+  --link: #76263e;
+  --visited: #5b3a8c;
+  --border-ui: #7a6861;
+  --focus: #76263e;
+  --error: #a4262c;
+  --success: #1e6b45;
+  --border-deco: #ddd0c6;
+  --button-edge: transparent;
+
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #211a20;
+    --surface: #2d242b;
+    --soft: #3a2a33;
+    --text: #faf5eb;
+    --text-2: #d8cacb;
+    --accent: #82334c;
+    --accent-hover: #983f5c;
+    --link: #efa9bc;
+    --visited: #c9b2e8;
+    --border-ui: #b98a98;
+    --focus: #f3b6c6;
+    --error: #ff9aa2;
+    --success: #7fd6a5;
+    --border-deco: #4a3a44;
+    /* The dark accent fill is only 2.05:1 on the page, so the button needs an outline. */
+    --button-edge: var(--border-ui);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.125rem/1.65 var(--sans);
+  overflow-wrap: break-word;
+}
+main { flex: 1; }
+
+h1, h2, h3 { font-family: var(--serif); font-optical-sizing: auto; margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(2.75rem, 6vw + 1rem, 5rem); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-weight: 600; font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-weight: 600; font-size: 1.5rem; line-height: 1.25; }
+p, ul { margin: 0; }
+p, li { max-width: 65ch; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--s5); }
+.section { padding-block: var(--s8); }
+.section + .section { padding-top: 0; }
+.section + .section::before { content: ''; display: block; height: 1px; margin-bottom: var(--s8); background: var(--border-deco); }
+.stack > * + * { margin-top: var(--s4); }
+.stack > * + h2 { margin-top: var(--s7); }
+.muted { color: var(--text-2); }
+.small { font-size: 0.875rem; line-height: 1.5; }
+.page-head { padding-block: var(--s8) var(--s6); }
+
+.grid { display: grid; gap: var(--s5); margin-top: var(--s6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--s3) var(--s5);
+  border: 1px solid var(--button-edge);
+  border-radius: 4px;
+  background: var(--accent);
+  font: 600 1rem/1.25 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button, .button:visited { color: var(--on-accent); }
+.button:hover, .button:active { background: var(--accent-hover); }
+.button.outline { background: transparent; border-color: var(--border-ui); }
+.button.outline, .button.outline:visited { color: var(--text); }
+.button.outline:hover { background: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s4); }
+
+.skip { position: absolute; left: var(--s4); top: -10rem; z-index: 1; }
+.skip:focus { top: var(--s4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 120ms; }
+}
