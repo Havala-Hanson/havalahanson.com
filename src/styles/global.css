@@ -9,6 +9,7 @@
   --accent-hover: #5e1d31;
   --on-accent: #ffffff;
   --link: #76263e;
+  --logo: #76263e;
   --visited: #5b3a8c;
   --border-ui: #7a6861;
   --focus: #76263e;
@@ -41,6 +42,7 @@
     --accent: #82334c;
     --accent-hover: #983f5c;
     --link: #efa9bc;
+    --logo: #faf5eb;
     --visited: #c9b2e8;
     --border-ui: #b98a98;
     --focus: #f3b6c6;

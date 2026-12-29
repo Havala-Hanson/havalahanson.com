@@ -20,10 +20,12 @@ npm run dev
 | Apps and projects | `src/content/work/`, one Markdown file each |
 | Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
 | Contact email, form, navigation | `src/site.ts` |
+| Logo files for documents | `brand/` |
+| Photos | `src/assets/photos/` (web sizes only) |
 | Colors, type, spacing | `src/styles/global.css` |
 
 A work entry with body text gets its own page. Without it, the entry appears only as a card.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The writing, publications, and images are © Havala Hanson, all rights reserved, unless noted otherwise.
+The code is under the [MIT License](LICENSE). The writing, publications, and logo are © Havala Hanson, all rights reserved, unless noted otherwise. Photographs in `src/assets/photos/` are © Kelly Mooney Photography and may not be reused.

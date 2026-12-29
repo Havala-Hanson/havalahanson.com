@@ -1,12 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import portrait from '../assets/photos/havala-hanson-portrait.jpg';
 import WorkCard from '../components/WorkCard.astro';
 const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).sort((a, b) => a.data.order - b.data.order);
+const examples = [
+  { topic: 'Economics', text: 'Whether short, industry-informed training helped Alaskans start mining careers.', pub: await getEntry('publications', 'alaska-mining-careers') },
+  { topic: 'Energy', text: 'Which fuels new homes in Washington state were likely to use.', pub: await getEntry('publications', 'washington-fuel-choice') },
+  { topic: 'Education', text: 'Whether professional learning communities raised student achievement in Arkansas.', pub: await getEntry('publications', 'growing-together-arkansas') },
+];
 ---
 <Base>
-  <section class="hero wrap">
+  <section class="hero">
+    {/* The sleeve is cropped at the photo's left edge, so the photo sits flush with the screen edge. */}
+    <Picture src={portrait} alt="Havala Hanson, smiling, in a black blazer and teal blouse" formats={['webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 56rem) 40vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'photo' }} />
     <div class="copy">
       {/* Placeholder headline. The same line is the subheader on the Work page. */}
       <h1>Evidence for economics, energy, and education</h1>
@@ -16,7 +24,6 @@ const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).so
         <a class="button outline" href="/work/">See my work</a>
       </div>
     </div>
-    <div class="logo"><Logo /></div>
   </section>
 
   <section class="cedar" aria-labelledby="cedar-title">
@@ -34,6 +41,19 @@ const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).so
     <div class="grid">{apps.map((entry) => <WorkCard entry={entry} />)}</div>
   </section>
 
+  <section class="section wrap" aria-labelledby="es-title">
+    <h2 id="es-title">Economics, energy, education</h2>
+    <div class="grid">
+      {examples.map(({ topic, text, pub }) => (
+        <div class="example">
+          <h3>{topic}</h3>
+          <p>{text}</p>
+          <p>{pub?.data.url ? <a href={pub.data.url}>Read the {topic.toLowerCase()} report</a> : <a href="/contact/">Ask me about the {topic.toLowerCase()} project</a>}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <section class="section wrap" aria-labelledby="help-title">
     <h2 id="help-title">How I can help</h2>
     <dl class="grid">
@@ -44,13 +64,18 @@ const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).so
   </section>
 </Base>
 <style>
-  .hero { display: grid; align-items: center; gap: var(--s6); padding-block: var(--s8); }
+  .hero { display: grid; }
+  .photo { order: 1; }
+  .photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+  .copy { padding: var(--s8) var(--s5); }
   .copy > * + * { margin-top: var(--s5); }
   .copy .actions { margin-top: var(--s6); }
-  .logo { display: none; }
+  .example > * + * { margin-top: var(--s2); }
   @media (min-width: 56rem) {
-    .hero { grid-template-columns: 1fr auto; padding-block: var(--s9); }
-    .logo { display: block; }
+    .hero { grid-template-columns: 2fr 3fr; min-height: 42rem; }
+    .photo { order: 0; position: relative; }
+    .photo :global(img) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .copy { align-self: center; padding: var(--s8) max(var(--s5), calc((100vw - 72rem) / 2 + var(--s5))) var(--s8) var(--s8); }
   }
   .cedar { background: var(--soft); padding-block: var(--s7); }
   .cedar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }

@@ -1,9 +1,12 @@
 ---
+import { Picture } from 'astro:assets';
+import photo from '../assets/photos/havala-hanson-window.jpg';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="About" description="Havala Hanson holds a doctorate in statistics and policy and works across economics, energy, and education.">
   <div class="wrap">
     <div class="page-head"><h1>About</h1></div>
+    <div class="cols">
     <div class="stack">
       <p>I have a doctorate in statistics and policy, and I work across economics, energy, and education. I use quantitative and qualitative methods to understand a problem, then data visualization to share what I found.</p>
       <p>I work with researchers, foundations, freelancers, startups, and small technology and evaluation firms.</p>
@@ -12,5 +15,17 @@ import Base from '../layouts/Base.astro';
       <p>I speak English and Spanish. <span lang="es">Dime en qué te gustaría colaborar.</span></p>
       <p><a href="/contact/">Get in touch</a></p>
     </div>
+    <figure>
+      <Picture src={photo} alt="Havala Hanson leaning forward and smiling beside a large window" formats={['webp']} widths={[400, 800, 1200]} sizes="(min-width: 56rem) 26rem, 100vw" />
+      <figcaption class="small muted">Photo: Kelly Mooney Photography</figcaption>
+    </figure>
+    </div>
   </div>
 </Base>
+<style>
+  .cols { display: grid; gap: var(--s7); }
+  figure { margin: 0; max-width: 26rem; }
+  figure :global(img) { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: var(--s2); }
+  @media (min-width: 56rem) { .cols { grid-template-columns: 1fr 26rem; } }
+</style>

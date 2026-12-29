@@ -2,6 +2,7 @@
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 import { nav, site } from '../site';
 
 interface Props { title?: string; description?: string }
@@ -19,6 +20,8 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#faf5eb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#211a20" media="(prefers-color-scheme: dark)" />
@@ -26,12 +29,17 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social-card.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} logo and name`} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip button" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a class="name" href="/">{site.name}</a>
+        <a class="name" href="/"><span class="mark"><Logo bold /></span>{site.name}</a>
         <nav aria-label="Main">
           <ul>
             {nav.map(({ href, label }) => (
@@ -56,6 +64,7 @@ const path = Astro.url.pathname;
   main:focus { outline: none; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s6); padding-block: var(--s3); }
   .name, nav a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .mark { width: 2.75rem; margin-right: var(--s3); color: var(--logo); }
   .name { font: 700 1.5rem/1.25 var(--serif); text-decoration: none; }
   .name, .name:visited, nav a, nav a:visited { color: var(--text); }
   ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; padding: 0; }

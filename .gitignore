@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Full-size photo originals stay out of the public repo
+/photos/
