@@ -4,8 +4,6 @@ task: Design a research study
 summary: Find the smallest effect a cluster randomized trial can reliably detect, before you commit to a design.
 label: In development
 order: 2
-url: https://github.com/Havala-Hanson/mdescalculator
-linkLabel: View the code on GitHub
 ---
 
 A study that is too small can miss an effect that is really there. The MDES (minimum detectable effect size) calculator helps researchers check for that problem while the design can still change.

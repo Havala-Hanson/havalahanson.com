@@ -31,4 +31,11 @@ An app or resource with body text gets its own page. Without it, the entry appea
 
 ## License
 
-The code is under the [MIT License](LICENSE). The writing, publications, and logo are © Havala Hanson, all rights reserved, unless noted otherwise. Photographs in `src/assets/photos/` are © Kelly Mooney Photography and may not be reused.
+© Havala Hanson, Ph.D. All rights reserved, unless noted otherwise. See [LICENSE](LICENSE).
+
+Exceptions:
+
+- **Photographs** in `src/assets/photos/` are © Kelly Mooney Photography and may not be reused.
+- **The MDES Calculator app** is kept in a separate repository and will be released under the PolyForm Noncommercial License.
+- **Publications** may belong to their publishers or to the clients they were written for. Their terms apply.
+- **Third-party software and fonts** keep their own licenses, including Astro (MIT), Inter, and Source Serif 4 (both SIL Open Font License 1.1).
