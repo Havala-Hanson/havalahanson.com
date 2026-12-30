@@ -6,7 +6,7 @@ order: 1
 embed: https://portlandcc.maps.arcgis.com/apps/instant/basic/index.html?appid=14d0ec2b7357457abf9f2fbcd880a4fb
 ---
 
-## Equity policies cluster in urban areas and in states that Biden won in 2020
+## Equity policies cluster in metro areas and in states that Biden won in 2020
 
 - **Points** mark 307 school district policies and resolutions, grouped into six types: anti-racism policies, anti-racism resolutions, Black Lives Matter resolutions, equity policies, equity resolutions, and racial equity policies.
 - **Shaded states** show whether Biden or Trump won the state in 2020.
