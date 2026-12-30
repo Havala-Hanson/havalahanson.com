@@ -2,17 +2,52 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// An entry with body text gets its own page at /work/<filename>/.
-const work = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+// Apps with body text, and resources with body text or an embed, get their own page at /apps/<filename>/ or /resources/<filename>/.
+const apps = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/apps' }),
   schema: z.object({
     title: z.string(),
+    task: z.string(), // what a visitor wants to do; the card heading
     summary: z.string(),
-    kind: z.enum(['app', 'affiliation']),
-    label: z.string(), // status for apps, role for affiliations
+    label: z.string(), // status, such as In development
     order: z.number(),
     url: z.url().optional(),
     linkLabel: z.string().optional(),
+  }),
+});
+
+const affiliations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/affiliations' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    label: z.string(), // role
+    order: z.number(),
+    url: z.url(),
+    linkLabel: z.string().optional(),
+  }),
+});
+
+const resources = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/resources' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    type: z.enum(['Data', 'Maps and visualizations', 'Guides']),
+    embed: z.url().optional(), // web app shown on the resource's own page
+    order: z.number(),
+    url: z.url().optional(),
+    linkLabel: z.string().optional(),
+  }),
+});
+
+const references = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/references' }),
+  schema: z.object({
+    quote: z.string(),
+    name: z.string(),
+    role: z.string(),
+    order: z.number(),
   }),
 });
 
@@ -29,4 +64,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { work, publications };
+export const collections = { apps, affiliations, resources, references, publications };

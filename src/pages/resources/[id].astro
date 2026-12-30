@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const entries = await getCollection('resources', (e) => Boolean(e.data.embed || e.body?.trim()));
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, summary, type, embed, url, linkLabel } = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={title} description={summary}>
+  <article>
+    <div class="wrap page-head stack">
+      <p><a href="/resources/">All resources</a></p>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <p class="small muted">{type}</p>
+    </div>
+    {embed && (
+      <div class="wrap">
+        <iframe src={embed} title={`${title}, interactive map or app`} loading="lazy" allow="fullscreen; geolocation"></iframe>
+        <p class="open"><a href={embed}>Open full size</a></p>
+      </div>
+    )}
+    <div class="wrap stack body"><Content /></div>
+    {url && <p class="wrap"><a class="button" href={url}>{linkLabel ?? `Visit ${title}`}</a></p>}
+  </article>
+</Base>
+<style>
+  h1 { font-size: clamp(2.25rem, 4vw + 1rem, 3.5rem); }
+  iframe { display: block; width: 100%; height: min(80vh, 48rem); min-height: 28rem; border: 1px solid var(--border-ui); background: var(--surface); }
+  .open { margin-top: var(--s3); }
+  .body { padding-block: var(--s6); }
+  p.wrap { max-width: 72rem; }
+</style>

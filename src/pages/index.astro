@@ -1,27 +1,27 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/photos/havala-hanson-portrait.jpg';
-import WorkCard from '../components/WorkCard.astro';
-const apps = (await getCollection('work', ({ data }) => data.kind === 'app')).sort((a, b) => a.data.order - b.data.order);
-const examples = [
-  { topic: 'Economics', text: 'Whether short, industry-informed training helped Alaskans start mining careers.', pub: await getEntry('publications', 'alaska-mining-careers') },
-  { topic: 'Energy', text: 'Which fuels new homes in Washington state were likely to use.', pub: await getEntry('publications', 'washington-fuel-choice') },
-  { topic: 'Education', text: 'Whether professional learning communities raised student achievement in Arkansas.', pub: await getEntry('publications', 'growing-together-arkansas') },
-];
+import AppCards from '../components/AppCards.astro';
 ---
 <Base>
   <section class="hero">
     {/* The sleeve is cropped at the photo's left edge, so the photo sits flush with the screen edge. */}
     <Picture src={portrait} alt="Havala Hanson, smiling, in a black blazer and teal blouse" formats={['webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 56rem) 40vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'photo' }} />
     <div class="copy">
-      {/* Placeholder headline. The same line is the subheader on the Work page. */}
-      <h1>Evidence for economics, energy, and education</h1>
-      <p>I'm Havala Hanson. I help researchers, foundations, and small teams design sound studies, make sense of their data, and build tools people can use.</p>
+      <h1>Hi! I’m Havala Hanson</h1>
+      <p>I’m a researcher, app developer, and data guru who’s here to help solopreneurs, small companies, and anyone looking for business and research solutions.</p>
+      <div>
+        <p id="help">How can I help you...</p>
+        <ul aria-labelledby="help">
+          <li><a class="pill" href="/apps/">Make life easier?</a></li>
+          <li><a class="pill" href="/resources/">Learn something new?</a></li>
+          <li><a class="pill" href="/services/#expertise">Create better products?</a></li>
+          <li><a class="pill" href="/services/">Deepen your bench?</a></li>
+        </ul>
+      </div>
       <div class="actions">
         <a class="button" href="/contact/">Start a conversation</a>
-        <a class="button outline" href="/work/">See my work</a>
       </div>
     </div>
   </section>
@@ -37,30 +37,8 @@ const examples = [
   </section>
 
   <section class="section wrap" aria-labelledby="apps-title">
-    <h2 id="apps-title">Tools I'm building</h2>
-    <div class="grid">{apps.map((entry) => <WorkCard entry={entry} />)}</div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="es-title">
-    <h2 id="es-title">Economics, energy, education</h2>
-    <div class="grid">
-      {examples.map(({ topic, text, pub }) => (
-        <div class="example">
-          <h3>{topic}</h3>
-          <p>{text}</p>
-          <p>{pub?.data.url ? <a href={pub.data.url}>Read the {topic.toLowerCase()} report</a> : <a href="/contact/">Ask me about the {topic.toLowerCase()} project</a>}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="help-title">
-    <h2 id="help-title">How I can help</h2>
-    <dl class="grid">
-      <div><dt>Study and evaluation design</dt><dd>Choose a design and sample that can answer your question before you spend the budget.</dd></div>
-      <div><dt>Analysis you can explain</dt><dd>Quantitative and qualitative work, with methods and limits stated plainly.</dd></div>
-      <div><dt>Data tools and visuals</dt><dd>Apps, maps, and charts that let other people use the evidence.</dd></div>
-    </dl>
+    <h2 id="apps-title">What would you like to do?</h2>
+    <AppCards />
   </section>
 </Base>
 <style>
@@ -70,7 +48,10 @@ const examples = [
   .copy { padding: var(--s8) var(--s5); }
   .copy > * + * { margin-top: var(--s5); }
   .copy .actions { margin-top: var(--s6); }
-  .example > * + * { margin-top: var(--s2); }
+  .copy ul { display: flex; flex-wrap: wrap; gap: var(--s3); list-style: none; padding: 0; margin-top: var(--s4); }
+  .pill { display: inline-flex; align-items: center; min-height: 2.75rem; padding: var(--s2) var(--s5); border-radius: 999px; background: color-mix(in srgb, var(--link) 12%, var(--bg)); font: 600 1rem/1.25 var(--sans); text-decoration: none; }
+  .pill, .pill:visited { color: var(--link); }
+  .pill:hover { background: color-mix(in srgb, var(--link) 22%, var(--bg)); text-decoration: underline; }
   @media (min-width: 56rem) {
     .hero { grid-template-columns: 2fr 3fr; min-height: 42rem; }
     .photo { order: 0; position: relative; }
@@ -80,7 +61,4 @@ const examples = [
   .cedar { background: var(--soft); padding-block: var(--s7); }
   .cedar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
   .cedar p { margin-top: var(--s3); }
-  dl { margin-bottom: 0; }
-  dt { font: 600 1.5rem/1.25 var(--serif); }
-  dd { margin: var(--s2) 0 0; color: var(--text-2); }
 </style>

@@ -1,9 +1,9 @@
 ---
 title: MDES Calculator
+task: Design a research study
 summary: Find the smallest effect a cluster randomized trial can reliably detect, before you commit to a design.
-kind: app
 label: In development
-order: 1
+order: 2
 url: https://github.com/Havala-Hanson/mdescalculator
 linkLabel: View the code on GitHub
 ---

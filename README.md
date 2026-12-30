@@ -17,14 +17,17 @@ npm run dev
 
 | To change | Edit |
 |---|---|
-| Apps and projects | `src/content/work/`, one Markdown file each |
+| Apps | `src/content/apps/`, one Markdown file each |
+| Resources | `src/content/resources/`, one Markdown file each (format in its `README.txt`) |
+| Projects I'm part of | `src/content/affiliations/`, one Markdown file each |
+| Client references | `src/content/references/`, one Markdown file each (format in its `README.txt`) |
 | Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
 | Contact email, form, navigation | `src/site.ts` |
 | Logo files for documents | `brand/` |
 | Photos | `src/assets/photos/` (web sizes only) |
 | Colors, type, spacing | `src/styles/global.css` |
 
-A work entry with body text gets its own page. Without it, the entry appears only as a card.
+An app or resource with body text gets its own page. Without it, the entry appears only as a card.
 
 ## License
 

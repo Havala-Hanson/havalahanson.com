@@ -7,3 +7,7 @@ dist/
 
 # Full-size photo originals stay out of the public repo
 /photos/
+
+# Drafts in Word stay out of the public repo
+*.docx
+~$*

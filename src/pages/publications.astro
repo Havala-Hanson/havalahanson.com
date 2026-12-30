@@ -6,7 +6,10 @@ const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
 ---
 <Base title="Publications" description="Articles and reports by Havala Hanson on education, energy, and economics.">
   <div class="wrap">
-    <div class="page-head"><h1>Publications</h1></div>
+    <div class="page-head stack">
+      <h1>Publications</h1>
+      <p><a href="/services/">Back to Products &amp; Services</a></p>
+    </div>
     {years.map((year) => (
       <section aria-labelledby={`y${year}`}>
         <h2 id={`y${year}`}>{year}</h2>
