@@ -1,36 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
-const { contactEmail, formEndpoint } = site;
-// Until an endpoint is set, the form appears only in local development.
-const showForm = Boolean(formEndpoint) || import.meta.env.DEV;
+const { contactEmail, tallyFormId } = site;
+const formLink = `https://tally.so/r/${tallyFormId}`;
+const embedSrc = `https://tally.so/embed/${tallyFormId}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
 ---
 <Base title="Contact" description="Contact Havala Hanson about research, evaluation, or data projects.">
   <div class="wrap">
     <div class="page-head stack">
       <h1>Contact</h1>
       <p>Tell me what you're trying to learn or build, and when you need it.</p>
-      {contactEmail && <p>Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{showForm && ' or use this form'}.</p>}
-      {!contactEmail && !showForm && <p>Contact details are coming soon. For now, you can find me on <a href={site.github}>GitHub</a>.</p>}
+      {contactEmail && <p>Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{tallyFormId && ' or use this form'}.</p>}
+      {!contactEmail && !tallyFormId && <p>Contact details are coming soon. For now, you can find me on <a href={site.github}>GitHub</a>.</p>}
     </div>
-    {showForm && (
-      <form action={formEndpoint || undefined} method="post">
-        <p class="small muted">All fields are required.</p>
-        <label for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" required />
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required />
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="7" required></textarea>
-        <button class="button" type="submit" disabled={!formEndpoint}>Send message</button>
-        {!formEndpoint && <p class="small">Local preview only: add a form endpoint in src/site.ts to turn this on.</p>}
-      </form>
+    {tallyFormId && (
+      <div class="form-panel">
+        <iframe data-tally-src={embedSrc} title="Contact form" width="100%" height="480"></iframe>
+      </div>
+      <p class="small fallback">Form not loading? <a href={formLink}>Open it on Tally</a>.</p>
+      <script is:inline src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()" async></script>
     )}
+    {!tallyFormId && import.meta.env.DEV && <p class="small">Local preview only: add tallyFormId in src/site.ts to show the form.</p>}
   </div>
 </Base>
 <style>
-  form { display: grid; gap: var(--s2); max-width: 36rem; }
-  label { font-weight: 600; margin-top: var(--s3); }
-  input, textarea { width: 100%; min-height: 2.75rem; padding: var(--s3); border: 1px solid var(--border-ui); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; }
-  button { justify-self: start; margin-top: var(--s4); }
+  /* The Tally form has its own ivory background (#faf5eb, set in Tally) and can't follow dark mode.
+     It blends into the light page; the negative margin lines its fields up with the text above. */
+  .form-panel { max-width: 40rem; margin-inline: calc(-1 * var(--s2)); background: #faf5eb; }
+  @media (prefers-color-scheme: dark) {
+    .form-panel { margin-inline: 0; padding: var(--s2); border-radius: 4px; }
+  }
+  .fallback { margin-top: var(--s3); }
+  iframe { display: block; border: 0; color-scheme: light; }
 </style>

@@ -7,7 +7,7 @@ export const site = {
   github: 'https://github.com/Havala-Hanson',
   // Leave blank until ready. The contact page shows each one once it is filled in.
   contactEmail: '',
-  formEndpoint: '', // e.g. https://formspree.io/f/xxxxxxxx
+  tallyFormId: 'jeLJaY', // the last part of the form's link: https://tally.so/r/THIS_PART
 };
 
 export const nav = [
