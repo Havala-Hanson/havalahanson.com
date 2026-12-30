@@ -3,5 +3,5 @@ title: "Fostering effective school leadership and principal retention: Idaho pri
 authors: "Hanson, H."
 year: 2018
 venue: "Education Northwest"
-topic: Education
+sectors: [Education]
 ---

@@ -3,6 +3,6 @@ title: "Paving the road to college: Impacts of Washington state policy on improv
 authors: "Hanson, H."
 year: 2019
 venue: "Doctoral dissertation, University of Alaska Fairbanks"
-topic: Education
+sectors: [Education]
 url: https://scholarworks.alaska.edu/uaf_grad_interdisciplinary_studies/8/
 ---

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 const pubs = (await getCollection('publications')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const sectors = [...new Set(pubs.flatMap((p) => p.data.sectors))].sort();
 const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
 ---
 <Base title="Publications" description="Articles and reports by Havala Hanson on education, energy, and economics.">
@@ -10,15 +11,23 @@ const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
       <h1>Publications</h1>
       <p><a href="/services/">Back to Products &amp; Services</a></p>
     </div>
+    <div class="filter" role="group" aria-labelledby="filter-label" hidden>
+      <p id="filter-label">Filter by sector</p>
+      <button class="pill" type="button" data-sector="" aria-pressed="true">All ({pubs.length})</button>
+      {sectors.map((s) => (
+        <button class="pill" type="button" data-sector={s} aria-pressed="false">{s} ({pubs.filter((p) => p.data.sectors.includes(s)).length})</button>
+      ))}
+    </div>
+    <p class="small muted status" role="status"></p>
     {years.map((year) => (
       <section aria-labelledby={`y${year}`}>
         <h2 id={`y${year}`}>{year}</h2>
         <ul>
           {pubs.filter((p) => p.data.year === year).map(({ data }) => (
-            <li>
+            <li data-sectors={data.sectors.join(' ')}>
               <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
               <p>{data.authors}</p>
-              <p class="small muted">{data.venue}. Topic: {data.topic.toLowerCase()}.{data.note && ` ${data.note}`}</p>
+              <p class="small muted">{data.venue}. {data.sectors.length > 1 ? 'Sectors' : 'Sector'}: {data.sectors.join(', ').toLowerCase()}.{data.note && ` ${data.note}`}</p>
               {!data.url && <p class="small"><a href="/contact/">Contact me to talk about this project</a></p>}
             </li>
           ))}
@@ -27,7 +36,40 @@ const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
     ))}
   </div>
 </Base>
+<script>
+  // Without JavaScript the buttons stay hidden and the full list shows.
+  const filter = document.querySelector<HTMLElement>('.filter')!;
+  const status = document.querySelector<HTMLElement>('.status')!;
+  const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+  const items = [...document.querySelectorAll<HTMLElement>('li[data-sectors]')];
+  const years = [...document.querySelectorAll<HTMLElement>('section[aria-labelledby^="y"]')];
+
+  function show(sector: string) {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.sector === sector));
+    for (const li of items) li.hidden = sector !== '' && !li.dataset.sectors!.split(' ').includes(sector);
+    for (const y of years) y.hidden = !y.querySelector('li:not([hidden])');
+    const n = items.filter((li) => !li.hidden).length;
+    status.textContent = sector ? `Showing ${n} of ${items.length} publications: ${sector.toLowerCase()}` : `Showing all ${n} publications`;
+  }
+
+  // The choice is kept in the address, so /publications/?sector=Energy can be linked to.
+  for (const b of buttons) b.addEventListener('click', () => {
+    const sector = b.dataset.sector!;
+    show(sector);
+    history.replaceState(null, '', sector ? `?sector=${sector}` : location.pathname);
+  });
+
+  const asked = new URLSearchParams(location.search).get('sector')?.toLowerCase();
+  show(buttons.find((b) => b.dataset.sector!.toLowerCase() === asked)?.dataset.sector ?? '');
+  filter.hidden = false;
+</script>
 <style>
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .filter p { flex-basis: 100%; max-width: none; font-weight: 600; }
+  .filter button { border: 1px solid transparent; cursor: pointer; }
+  .filter button[aria-pressed='true'] { background: var(--accent); border-color: var(--button-edge); color: var(--on-accent); }
+  .status { margin-block: var(--s4) var(--s5); }
+  .filter[hidden], section[hidden], li[hidden] { display: none; }
   section { display: grid; gap: var(--s4); padding-block: var(--s6); border-top: 1px solid var(--border-deco); }
   ul { list-style: none; padding: 0; display: grid; gap: var(--s6); }
   li > * + * { margin-top: var(--s2); }

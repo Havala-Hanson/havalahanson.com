@@ -3,6 +3,6 @@ title: "Implementation of career- and college-ready requirements for high school
 authors: "Hanson, H., & Fantz, T."
 year: 2020
 venue: "Regional Educational Laboratory Northwest, U.S. Department of Education (REL 2020-020)"
-topic: Education
+sectors: [Education]
 url: https://files.eric.ed.gov/fulltext/ED606463.pdf
 ---

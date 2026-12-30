@@ -3,6 +3,6 @@ title: "Alaska students' pathways from high school to postsecondary education an
 authors: "Hanson, H., & Pierson, A."
 year: 2016
 venue: "Regional Educational Laboratory Northwest, U.S. Department of Education (REL 2016-114)"
-topic: Education
+sectors: [Education]
 url: https://files.eric.ed.gov/fulltext/ED565628.pdf
 ---

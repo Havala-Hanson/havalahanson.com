@@ -3,6 +3,6 @@ title: "Are two commonly used early warning indicators accurate predictors of dr
 authors: "Deussen, T., Hanson, H., & Bisht, B."
 year: 2017
 venue: "Regional Educational Laboratory Northwest, U.S. Department of Education (REL 2017-261)"
-topic: Education
+sectors: [Education]
 url: https://files.eric.ed.gov/fulltext/ED573197.pdf
 ---

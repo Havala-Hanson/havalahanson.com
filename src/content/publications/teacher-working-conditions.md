@@ -3,7 +3,7 @@ title: "The importance of teacher working conditions for teacher retention in th
 authors: "Hanson, H., & Kraft, M."
 year: 2024
 venue: "Upbeat"
-topic: Education
+sectors: [Education]
 url: https://share.hsforms.com/1KagylWrMTwuWqIUR5olwFg1qgk0
 note: "Upbeat asks you to fill in a form to get this report."
 ---

@@ -3,5 +3,5 @@ title: "Reading Assist tutoring in Delaware: Accelerate states leading recovery 
 authors: "Hanson, H., & Bel Hadj Amor, H."
 year: 2024
 venue: "Verite Educational Services"
-topic: Education
+sectors: [Education]
 ---

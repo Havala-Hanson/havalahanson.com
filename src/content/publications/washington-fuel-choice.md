@@ -3,5 +3,5 @@ title: "Projected changes in Washington state residential new construction fuel 
 authors: "Hanson, H."
 year: 2021
 venue: "Northwest Energy Efficiency Alliance"
-topic: Energy
+sectors: [Energy]
 ---

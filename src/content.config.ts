@@ -58,7 +58,7 @@ const publications = defineCollection({
     authors: z.string(),
     year: z.number(),
     venue: z.string(),
-    topic: z.enum(['Economics', 'Energy', 'Education', 'Methods']),
+    sectors: z.array(z.enum(['Economics', 'Energy', 'Education', 'Methods'])).min(1), // one or more; the filter on /publications/ uses these
     url: z.url().optional(),
     note: z.string().optional(),
   }),

@@ -3,6 +3,6 @@ title: "Idaho's educator landscape: How is the state's teacher workforce respond
 authors: "Hanson, H., & Yoon, S. Y."
 year: 2018
 venue: "Education Northwest, Regional Educational Laboratory Northwest"
-topic: Education
+sectors: [Education]
 url: https://files.eric.ed.gov/fulltext/ED579892.pdf
 ---

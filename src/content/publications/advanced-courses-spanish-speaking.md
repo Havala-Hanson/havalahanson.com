@@ -3,6 +3,6 @@ title: "Advanced course enrollment and performance in Washington state: Comparin
 authors: "Hanson, H., Bisht, B., & Greenberg Motamedi, J."
 year: 2017
 venue: "Regional Educational Laboratory Northwest, U.S. Department of Education (REL 2017-220)"
-topic: Education
+sectors: [Education]
 url: https://files.eric.ed.gov/fulltext/ED571839.pdf
 ---
