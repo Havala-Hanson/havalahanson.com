@@ -2,7 +2,6 @@
 title: School District Equity Policies and 2020 Election Results
 summary: See where school districts adopted equity or anti-racism policies and resolutions by 2022, and how each state voted in the 2020 presidential election.
 type: Maps and visualizations
-order: 1
 embed: https://portlandcc.maps.arcgis.com/apps/instant/basic/index.html?appid=14d0ec2b7357457abf9f2fbcd880a4fb
 ---
 

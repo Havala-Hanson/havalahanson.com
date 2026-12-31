@@ -1,0 +1,14 @@
+---
+// An uneven curve along the bottom of a section, filled with the next section's color.
+// The parent needs position: relative and room at the bottom for the curve.
+interface Props { shape: 'roll' | 'dip' | 'swoop' | 'lift'; color: string }
+const { shape, color } = Astro.props;
+const paths = {
+  roll: 'M0 62C180 8 420 6 660 48S1130 112 1440 34V121H0Z',
+  dip: 'M0 18C230 96 470 104 760 66S1240 10 1440 74V121H0Z',
+  swoop: 'M0 92C330 104 560 92 800 54S1210 -8 1440 26V121H0Z',
+  lift: 'M0 30C120 2 330 0 560 22C860 50 950 108 1180 108C1300 108 1390 96 1440 84V121H0Z',
+};
+---
+<svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d={paths[shape]} fill={color} /></svg>
+<style>svg { position: absolute; left: 0; bottom: -1px; display: block; width: 100%; height: var(--wave); }</style>

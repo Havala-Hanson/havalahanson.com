@@ -1,0 +1,103 @@
+---
+// Original illustration for the homepage hero: tending a sapling, measuring it, and reading under a tree.
+// Drawn from the right edge: narrow screens crop the empty hills on the left. Decorative.
+const ink = '#2a1620';
+const c = { ivory: '#faf5eb', blush: '#efb3a5', gold: '#e5a13a', wine: '#76263e', teal: '#2f8079', deep: '#17494d', leaf: '#4f9d7c', leafDark: '#2d6f5c', bark: '#7a4a35', navy: '#2c3350' };
+const skin = { a: '#8d5a3c', b: '#e9b08e', c: '#c58a62', d: '#623d2b' };
+
+// A limb is a thick line with a thin outline.
+const limb = (d: string, w: number, color: string) =>
+  `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${ink}" stroke-width="${w + 4}"/><path d="${d}" stroke="${color}" stroke-width="${w}"/></g>`;
+const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+const line = (d: string, w = 2, color = ink) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot = (x: number, y: number, r: number, fill: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${ink}" stroke-width="2"/>`;
+// Shoe pointing right, heel at x.
+const shoe = (x: number, y: number, fill: string) => shape(`M${x - 8} ${y}v-9q8 -3 14 0q3 5 12 6v3z`, fill);
+// Head facing right: face, ear, closed eye, smile.
+const head = (x: number, y: number, r: number, s: string) =>
+  dot(x, y, r, s) + line(`M${x + r * 0.4} ${y - 1}q3 3 6 0`) + line(`M${x + r * 0.3} ${y + r * 0.45}q4 4 8 0`) ;
+const leafAt = (x: number, y: number, deg: number, s: number, fill = c.leaf) =>
+  `<g transform="translate(${x} ${y}) rotate(${deg}) scale(${s})">${shape('M0 0C-16 -18 -14 -44 0 -62C14 -44 16 -18 0 0Z', fill)}${line('M0 0V-56M0 -18l-8 -8M0 -18l8 -8M0 -34l-7 -8M0 -34l7 -8', 1.5)}</g>`;
+const grass = (x: number, y: number, s = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${shape('M0 0Q-4 -20 -20 -28Q-4 -26 6 0Z', c.leafDark)}${shape('M4 0Q4 -26 14 -40Q16 -20 14 0Z', c.leaf)}${shape('M12 0Q18 -16 32 -20Q22 -10 20 0Z', c.leafDark)}</g>`;
+
+const turbine = (x: number, y: number, s: number, deg: number) =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${shape('M-4 0L-2 -130H2L4 0Z', c.ivory)}${[0, 120, 240].map((a) => `<g transform="translate(0 -130) rotate(${deg + a})">${shape('M-3 0Q-8 -20 0 -66Q5 -20 3 0Z', c.ivory)}</g>`).join('')}${dot(0, -130, 5, c.gold)}</g>`;
+
+// Tilted panel on a stand: a pale frame around a grid of black cells.
+const solarPanel = (x: number, y: number) => `<g transform="translate(${x} ${y}) scale(0.58)">
+  ${line('M20 0V-20M52 0V-20', 6)}${line('M20 0V-20M52 0V-20', 2.5, c.ivory)}
+  ${shape('M-4 -10L16 -56H84L64 -10Z', c.ivory)}<path d="M2 -14L18.500 -52H78L61.500 -14Z" fill="#1b1d2a"/>
+  ${line('M16.900 -14L33.400 -52M31.750 -14L48.250 -52M46.600 -14L63.100 -52M7.500 -26.700H67M13 -39.300H72.500', 2, c.ivory)}</g>`;
+
+const school = `<g transform="translate(985 452)">
+  ${shape('M-52 0V-46H52V0Z', c.ivory)}${shape('M-60 -46L-44 -70H44L60 -46Z', c.gold)}
+  ${shape('M-16 0V-78L0 -94L16 -78V0Z', c.ivory)}${shape('M-22 -74L0 -98L22 -74L16 -70L0 -86L-16 -70Z', c.gold)}
+  ${shape('M-8 0V-24Q0 -32 8 -24V0Z', c.wine)}${dot(0, -56, 7, c.blush)}
+  ${[-42, 26].map((x) => shape(`M${x} -14V-32H${x + 16}V-14Z`, c.navy)).join('')}${line('M0 -98V-122')}${shape('M0 -124L26 -115L0 -106Z', c.gold)}</g>`;
+
+const bigTree = `${shape('M1500 560Q1514 470 1500 380L1478 340L1486 334L1510 366L1516 300H1530L1532 362L1566 326L1574 334L1542 388Q1536 480 1560 560Z', c.bark)}
+  ${shape('M1400 330C1366 314 1372 262 1410 260C1400 214 1450 186 1482 208C1498 160 1572 156 1588 200C1640 190 1668 240 1644 276C1674 310 1640 356 1600 344C1580 372 1530 368 1518 344C1490 370 1440 366 1400 330Z', c.leafDark)}
+  ${shape('M1428 300C1408 282 1424 250 1452 254C1452 222 1502 214 1518 238C1540 212 1586 224 1586 256C1612 262 1610 298 1584 302C1566 324 1530 320 1520 304C1500 324 1448 324 1428 300Z', c.leaf)}
+  ${[[1460, 280], [1550, 262], [1500, 252], [1620, 300], [1410, 292], [1560, 330]].map(([x, y]) => dot(x, y, 7, c.gold)).join('')}`;
+
+// Child watering, facing right.
+const waterer = `<g transform="translate(1040 566)">
+  ${limb('M-7 -50L-9 -8', 14, c.navy)}${limb('M8 -50L10 -8', 14, c.navy)}${shoe(-9, 0, c.wine)}${shoe(10, 0, c.wine)}
+  ${limb('M10 -84Q30 -62 46 -72', 9, skin.a)}
+  ${limb('M0 -100V-92', 9, skin.a)}
+  ${shape('M-17 -90Q0 -100 17 -90L22 -44Q0 -38 -22 -44Z', c.gold)}
+  ${dot(-17, -124, 10, ink)}${head(2, -118, 18, skin.a)}
+  ${shape('M-15 -110C-26 -146 16 -150 20 -124C10 -122 4 -128 0 -132C-2 -120 -8 -114 -15 -110Z', ink)}
+  <g transform="translate(62 -66) rotate(14)">${line('M-16 -14C-34 -20 -34 14 -15 10', 4)}${shape('M-16 -18H14L18 18H-18Z', c.blush)}${shape('M15 6L42 -16L46 -10L17 16Z', c.blush)}${shape('M38 -20L52 -10L48 -5L36 -14Z', c.blush)}</g>
+  ${limb('M-8 -84Q10 -56 40 -64', 10, skin.a)}
+  ${line('M114 -58q8 10 8 22M120 -62q10 12 11 26M126 -66q10 12 12 24', 2.5, c.ivory)}</g>`;
+
+const sapling = `${shape('M1140 556Q1186 526 1234 550Q1186 562 1140 556Z', c.bark)}
+  ${line('M1188 542Q1182 490 1190 440', 7)}${line('M1188 542Q1182 490 1190 440', 3.5, c.leaf)}
+  ${leafAt(1186, 508, -62, 0.8, c.leafDark)}${leafAt(1187, 500, 60, 0.85)}${leafAt(1187, 468, -44, 0.9)}${leafAt(1188, 462, 46, 0.85, c.leafDark)}${leafAt(1190, 444, 2, 1)}`;
+
+// Measuring stake beside the sapling.
+const stake = `${shape('M1232 552V372H1246V552Z', c.ivory)}${[392, 412, 432, 452, 472, 492, 512, 532].map((y, i) => line(`M1232 ${y}h${i % 2 ? 6 : 10}`)).join('')}`;
+
+// Adult with a chart, facing the sapling.
+const measurer = `<g transform="translate(1310 548) scale(-1 1)">
+  ${limb('M-9 -92L-14 -8', 17, c.navy)}${limb('M9 -92L12 -8', 17, c.navy)}${shoe(-14, 0, ink)}${shoe(12, 0, ink)}
+  ${limb('M12 -146Q36 -138 56 -156', 11, c.ivory)}${dot(60, -159, 6.5, skin.c)}
+  ${shape('M-13 -168C-36 -186 -30 -224 -2 -222C20 -222 22 -200 16 -190L-2 -166Z', c.wine)}
+  ${limb('M0 -168V-156', 10, skin.c)}
+  ${shape('M-20 -152Q0 -162 20 -152L22 -86Q0 -78 -23 -86Z', c.ivory)}${line('M-6 -157L2 -148L9 -157')}
+  ${head(3, -190, 19, skin.c)}
+  ${shape('M-15 -176C-28 -206 -8 -222 6 -216C18 -214 22 -204 21 -196C10 -196 2 -204 -2 -208C-4 -192 -8 -182 -15 -176Z', c.wine)}
+  <g transform="translate(36 -108) rotate(-10)">${shape('M-19 -26H19V26H-19Z', c.blush)}${shape('M-14 -20H14V20H-14Z', c.ivory)}${shape('M-10 14V4H-4V14Z', c.gold)}${shape('M-3 14V-4H3V14Z', c.teal)}${shape('M4 14V-13H10V14Z', c.wine)}</g>
+  ${limb('M-14 -144Q-20 -108 14 -98', 12, c.ivory)}${dot(20, -97, 6.5, skin.c)}</g>`;
+
+// Adult and child sharing a book under the tree.
+const readers = `<g transform="translate(1440 566)">
+  ${limb('M24 -14Q0 -44 -26 -8', 18, c.navy)}${shape('M-34 2q-12 0 -20 -3q2 -8 12 -8l8 -4q6 8 0 15z', ink)}
+  ${shape('M8 -78Q28 -92 46 -76L52 -16H8Z', c.blush)}
+  ${limb('M28 -90V-82', 10, skin.d)}
+  <g transform="translate(26 -108) scale(-1 1)">${head(0, 0, 18, skin.d)}${shape('M-16 10C-28 -14 -10 -28 6 -24C18 -22 20 -10 19 -6C8 -6 0 -10 -4 -12C-4 0 -8 8 -16 10Z', ink)}</g>
+  ${limb('M44 -10Q22 -38 0 -4', 18, c.navy)}${shape('M-6 4q-12 0 -20 -3q2 -8 12 -8l8 -4q6 8 0 15z', ink)}
+  <g transform="translate(-44 2)">
+    ${limb('M10 -10Q-6 -30 -24 -6', 13, c.wine)}${shape('M-28 2q-10 0 -16 -3q2 -7 9 -7l7 -3q5 6 0 13z', ink)}
+    ${shape('M-6 -50Q8 -60 20 -50L24 -2H-8Z', c.gold)}${limb('M7 -60V-54', 8, skin.b)}
+    <g transform="translate(6 -76) scale(-1 1)">${shape('M-8 8L-26 22L-24 4Z', '#b5532c')}${head(0, 0, 16, skin.b)}${shape('M-14 9C-24 -12 -8 -24 6 -21C16 -19 18 -9 17 -5C7 -5 0 -9 -4 -11C-4 0 -8 6 -14 9Z', '#b5532c')}</g>
+  </g>
+  ${shape('M-50 -44Q-36 -52 -22 -42Q-8 -52 6 -46L4 -22Q-10 -28 -22 -18Q-36 -28 -48 -20Z', c.ivory)}${line('M-22 -42V-18M-42 -40q8 -3 14 1M-42 -33q8 -3 14 1M-16 -38q8 -5 15 -3M-16 -31q8 -5 15 -3', 1.5)}
+  ${limb('M40 -72Q36 -36 6 -34', 11, c.blush)}${dot(2, -33, 6, skin.d)}${limb('M-34 -44Q-52 -34 -50 -30', 8, c.gold)}${dot(-48, -30, 5, skin.b)}</g>`;
+
+const art = [
+  `<circle cx="1210" cy="330" r="205" fill="#f3c39b"/>`,
+  `<path d="M0 570C220 520 420 560 640 505S1000 385 1180 420S1460 400 1600 350V700H0Z" fill="#a04a5a"/>`,
+  turbine(1066, 412, 0.6, 75), turbine(1156, 418, 1, 40),
+  `<path d="M0 604C200 566 380 604 600 566S900 440 1080 456S1400 500 1600 440V700H0Z" fill="${c.teal}"/>`,
+  school,
+solarPanel(788, 562), solarPanel(838, 553), solarPanel(888, 542),
+  bigTree,
+  `<path d="M0 606C300 570 600 630 860 590S1250 510 1600 546V700H0Z" fill="${c.deep}"/>`,
+  sapling, stake, measurer, waterer, readers,
+  grass(690, 608), grass(1120, 564, 0.8), grass(1350, 552, 0.8), grass(1556, 552, 1.1), grass(560, 606, 0.9), grass(250, 594, 0.8),
+].join('');
+---
+<svg viewBox="0 0 1600 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" set:html={art} />

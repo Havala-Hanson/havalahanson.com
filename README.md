@@ -21,6 +21,8 @@ npm run dev
 | MDES Calculator | Don't edit `public/mdes/`. It's built in another repository; replace the whole folder with a new build. |
 | Resources | `src/content/resources/`, one Markdown file each (format in its `README.txt`) |
 | Projects on Products & Services | `src/content/projects/`, one Markdown file each (format in its `README.txt`) |
+| Homepage and About text | `src/pages/index.astro` |
+| Homepage illustration | `src/components/HillScene.astro` |
 | Client references | `src/content/references/`, one Markdown file each (format in its `README.txt`) |
 | Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
 | Contact email, form, navigation | `src/site.ts` |
@@ -28,7 +30,7 @@ npm run dev
 | Photos | `src/assets/photos/` (web sizes only) |
 | Colors, type, spacing | `src/styles/global.css` |
 
-An app or resource with body text gets its own page. Without it, the entry appears only as a card.
+An app or resource with body text gets its own page. To show it on the Products & Services board, add a file in `src/content/projects/`. The homepage's three featured projects are listed at the top of `src/pages/index.astro`.
 
 ## License
 

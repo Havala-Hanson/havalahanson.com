@@ -1,9 +1,7 @@
 ---
 title: MDES Calculator
-task: Design a research study
 summary: Find the smallest effect a randomized trial can reliably detect, before you commit to a design.
 label: Free to use
-order: 2
 url: https://havalahanson.com/mdes/
 linkLabel: Open the calculator
 ---

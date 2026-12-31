@@ -7,10 +7,8 @@ const apps = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/apps' }),
   schema: z.object({
     title: z.string(),
-    task: z.string(), // what a visitor wants to do; the card heading
     summary: z.string(),
-    label: z.string(), // status, such as In development
-    order: z.number(),
+    label: z.string(), // status, such as Free to use
     url: z.url().optional(),
     linkLabel: z.string().optional(),
   }),
@@ -46,7 +44,6 @@ const resources = defineCollection({
     summary: z.string(),
     type: z.enum(['Data', 'Maps and visualizations', 'Guides']),
     embed: z.url().optional(), // web app shown on the resource's own page
-    order: z.number(),
     url: z.url().optional(),
     linkLabel: z.string().optional(),
   }),

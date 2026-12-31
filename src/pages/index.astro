@@ -1,61 +1,210 @@
 ---
 import { Picture } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import portrait from '../assets/photos/havala-hanson-portrait.jpg';
-import AppCards from '../components/AppCards.astro';
+import Logo from '../components/Logo.astro';
+import HillScene from '../components/HillScene.astro';
+import Wave from '../components/Wave.astro';
+import windowPhoto from '../assets/photos/havala-hanson-window.jpg';
+import { site } from '../site';
+
+// Files in src/content/projects/. The first gets the largest card.
+const picks = ['cedar-press', 'mdes-calculator', 'indihours'];
+const projects = await getCollection('projects');
+const cards = await Promise.all(picks.map(async (id) => {
+  const { data } = projects.find((p) => p.id === id)!;
+  return { ...data, href: data.url ?? (data.publication && (await getEntry(data.publication))?.data.url) };
+}));
 ---
 <Base>
   <section class="hero">
-    {/* The sleeve is cropped at the photo's left edge, so the photo sits flush with the screen edge. */}
-    <Picture src={portrait} alt="Havala Hanson, smiling, in a black blazer and teal blouse" formats={['webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 56rem) 40vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'photo' }} />
-    <div class="copy">
-      <h1>Hi! I’m Havala Hanson</h1>
-      <p>I’m a researcher, app developer, and data guru who’s here to help solopreneurs, small companies, and anyone looking for business and research solutions.</p>
-      <div>
-        <p id="help">How can I help you...</p>
-        <ul aria-labelledby="help">
-          <li><a class="pill" href="/apps/">Make life easier?</a></li>
-          <li><a class="pill" href="/resources/">Learn something new?</a></li>
-          <li><a class="pill" href="/services/#offer">Create better products?</a></li>
-          <li><a class="pill" href="/services/">Deepen your bench?</a></li>
-        </ul>
-      </div>
-      <div class="actions">
-        <a class="button" href="/contact/">Start a conversation</a>
-      </div>
+    <div class="scene"><HillScene /></div>
+    <div class="wrap copy">
+      <div class="signed"><span class="signature"><Logo /></span><p>{site.title}</p></div>
+      <h1>Evidence and tools for people doing good work</h1>
     </div>
+    <Wave shape="roll" color="var(--bg)" />
   </section>
 
-  <section class="cedar" aria-labelledby="cedar-title">
+  <section class="intro">
     <div class="wrap">
-      <div>
-        <h2 id="cedar-title">Cedar Press, by Lumecon</h2>
-        <p>Data and research on the money and decisions shaping Indian Country. I advise Lumecon on data governance, security, and research operations.</p>
+      <p>I design studies, analyze data, and build apps for researchers, foundations, and small firms in economics, energy, and education.</p>
+      <div class="actions">
+        <a class="button" href="/services/">See my work</a>
+        <a class="button outline" href="/contact/">Start a conversation</a>
       </div>
-      <a class="button" href="https://cedarpress.ai/">Visit Cedar Press</a>
     </div>
+    <Wave shape="lift" color="var(--soft)" />
   </section>
 
-  <section class="section wrap" aria-labelledby="apps-title">
-    <h2 id="apps-title">What would you like to do?</h2>
-    <AppCards />
+  <section class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Featured work</h2>
+      <ul>
+        {cards.map(({ headline, name, href, image, alt }) => (
+          <li>
+            <a class="card" href={href}>
+              <span class="pin" aria-hidden="true"></span>
+              {image && <Picture src={image} alt={alt!} formats={['webp']} widths={[400, 800, 1200]} sizes="(min-width: 56rem) 40rem, 100vw" />}
+              <h3>{headline}</h3>
+              <span class="name">{name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="foot">
+        <a href="/services/">See all my work</a>
+      </div>
+    </div>
+    <Wave shape="dip" color="var(--bg)" />
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap cols">
+    <figure>
+      <Picture src={windowPhoto} alt="Havala Hanson leaning forward and smiling beside a large window" formats={['webp']} widths={[400, 800]} sizes="(min-width: 40rem) 20rem, 100vw" />
+      <figcaption class="small muted">Photo: Kelly Mooney Photography</figcaption>
+    </figure>
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p>I work for the greater good: for the planet and all its inhabitants. After working in the public, nonprofit, and private sectors, I started freelancing in 2024, lending my technical skills and drive to small firms.</p>
+      <p>My portfolio includes resources I've developed for freelancers, researchers, curious minds, and everyone doing good work. Many of them are free to use.</p>
+      <dl>
+        <div><dt>Degrees</dt><dd>Ph.D. Statistics and Policy in Education</dd><dd>M.A. Urban Education Policy</dd><dd>B.A. English and Spanish Education</dd></div>
+        <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+        <div><dt>Skills</dt><dd>
+          <ul>
+            <li>Generating evidence through research</li>
+            <li>Designing studies that show whether, how, and why something works</li>
+            <li>Data storytelling with interactive maps and visualizations</li>
+            <li>Creating apps that make life easier</li>
+          </ul>
+        </dd></div>
+      </dl>
+    </div>
+    </div>
+    <Wave shape="swoop" color="var(--accent)" />
+  </section>
+
+  <section class="together" aria-labelledby="together-title">
+    <div class="wrap">
+    <h2 id="together-title">Let’s work together</h2>
+    <p>Tell me what you’re working on. <span lang="es">Dime en qué te gustaría colaborar.</span></p>
+    <div class="actions">
+      <a class="button" href="/contact/">Start a conversation</a>
+      <a class="plain" href="https://www.linkedin.com/in/havala-hanson/">LinkedIn</a>
+      <a class="plain" href={site.github}>GitHub</a>
+    </div>
+    </div>
   </section>
 </Base>
-<style>
-  .hero { display: grid; }
-  .photo { order: 1; }
-  .photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
-  .copy { padding: var(--s8) var(--s5); }
-  .copy > * + * { margin-top: var(--s5); }
-  .copy .actions { margin-top: var(--s6); }
-  .copy ul { display: flex; flex-wrap: wrap; gap: var(--s3); list-style: none; padding: 0; margin-top: var(--s4); }
-  @media (min-width: 56rem) {
-    .hero { grid-template-columns: 2fr 3fr; min-height: 42rem; }
-    .photo { order: 0; position: relative; }
-    .photo :global(img) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-    .copy { align-self: center; padding: var(--s8) max(var(--s5), calc((100vw - 72rem) / 2 + var(--s5))) var(--s8) var(--s8); }
+
+<script>
+  // Cards below the screen start slightly crooked and settle when scrolled to. They are never hidden.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) if (isIntersecting) {
+        target.classList.remove('loose');
+        seen.unobserve(target);
+      }
+    }, { threshold: 0.35 });
+    for (const card of document.querySelectorAll('.card')) {
+      if (card.getBoundingClientRect().top < innerHeight) continue;
+      card.classList.add('loose');
+      seen.observe(card);
+    }
   }
-  .cedar { background: var(--soft); padding-block: var(--s7); }
-  .cedar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
-  .cedar p { margin-top: var(--s3); }
+</script>
+
+<style>
+  section { position: relative; --wave: clamp(2.5rem, 8vw, 7.5rem); }
+  /* The hero keeps its evening colors in both themes. */
+  .hero { display: flex; flex-direction: column; background: #76263e; color: #faf5eb; overflow: hidden; }
+  .scene :global(svg) { display: block; width: 100%; height: 100%; }
+  .scene { order: 1; height: clamp(19rem, 52vw, 32rem); }
+  .copy { padding-block: var(--s7) 0; }
+  h1 { max-width: 12em; margin-top: var(--s5); font-size: clamp(2.75rem, 3.6vw + 1.6rem, 5rem); }
+  .signed { display: flex; align-items: center; gap: var(--s4); font: 600 clamp(1.375rem, 1.6vw + 0.75rem, 1.875rem)/1.25 var(--serif); }
+  .signature { flex: none; width: clamp(4rem, 15vw, 7rem); }
+
+  .intro { padding-block: var(--s6) calc(var(--wave) + var(--s6)); }
+  .intro p { max-width: 34em; font: 400 clamp(1.25rem, 1vw + 1rem, 1.625rem)/1.45 var(--serif); }
+  .intro .actions { margin-top: var(--s5); }
+
+  .work { background: var(--soft); padding-block: var(--s6) calc(var(--wave) + var(--s7)); }
+  .work ul { list-style: none; margin-top: var(--s6); padding: 0; display: grid; gap: var(--s6); }
+  /* Cards are paper, so they stay light in dark mode. */
+  .card, .card:visited { color: #302320; }
+  .card { position: relative; display: block; padding: var(--s4) var(--s4) var(--s5); background: #fff; border-radius: 2px; box-shadow: 0 1px 2px rgb(48 35 32 / 0.2), 0 8px 20px rgb(48 35 32 / 0.14); text-decoration: none; rotate: var(--tilt); }
+  .card :global(img) { display: block; width: 100%; height: auto; }
+  .card h3 { margin-top: var(--s4); }
+  .card:is(:hover, :focus-visible) h3 { text-decoration: underline 2px; text-underline-offset: 0.15em; }
+  .name { display: block; margin-top: var(--s2); color: #5c4a45; }
+  .pin { position: absolute; top: -0.4rem; left: 50%; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; background: #76263e; box-shadow: 0 2px 3px rgb(48 35 32 / 0.4); }
+  li:nth-child(1) { --tilt: -0.6deg; }
+  li:nth-child(2) { --tilt: 1.2deg; }
+  li:nth-child(3) { --tilt: -1deg; }
+  .foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3) var(--s6); margin-top: var(--s6); }
+  .foot a { font-weight: 600; }
+
+  .about { padding-block: var(--s6) calc(var(--wave) + var(--s7)); }
+  .cols { display: grid; gap: var(--s6); }
+  .about p, dl { margin-top: var(--s4); }
+  figure { margin: 0; max-width: 20rem; }
+  figure :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 10%; }
+  figcaption { margin-top: var(--s2); }
+  dl { display: grid; gap: var(--s3); margin-bottom: 0; font-size: 1rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  dd ul { padding-left: 1.2em; }
+  dd li + li { margin-top: var(--s1); }
+
+  .together { background: var(--accent); color: var(--on-accent); padding-block: var(--s6) var(--s8); }
+  :global(#main + footer) { margin-top: 0; }
+  .together .button, .together .button:visited { background: #faf5eb; color: #76263e; }
+  .together .button:hover { background: #fff; }
+  .together .plain, .together .plain:visited { color: var(--on-accent); }
+  .together a:focus-visible { outline-color: #fff; }
+  .together p, .together .actions { margin-top: var(--s4); }
+  .plain { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  @media (min-width: 40rem) {
+    figure :global(img) { aspect-ratio: auto; }
+    .cols { grid-template-columns: 20rem 1fr; gap: var(--s7); }
+    dl > div { display: grid; grid-template-columns: 7rem 1fr; }
+    dd { grid-column: 2; }
+  }
+  @media (min-width: 40rem) and (max-width: 55.99rem) {
+    .work ul { grid-template-columns: 1fr 1fr; align-items: start; }
+    .work li:first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 56rem) {
+    .work ul { grid-template-columns: 1.8fr 1fr 1fr; align-items: start; }
+    .work li:nth-child(2) { margin-top: var(--s5); }
+  }
+
+  @media (min-width: 70rem) {
+    .hero { display: grid; align-items: center; min-height: clamp(40rem, 42vw, 52rem); }
+    .scene { position: absolute; inset: 0; height: auto; }
+    .copy { position: relative; padding-block: var(--s5) 12rem; }
+    h1 { max-width: 8em; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: rotate 500ms ease-out, translate 500ms ease-out; }
+    .card:is(:hover, :focus-visible) { rotate: 0deg; }
+    .card.loose { rotate: calc(var(--tilt) * 5); translate: 0 -1.25rem; }
+    /* The signature draws once: the three uprights, the rising bar, then the arch. */
+    .signature :global(path) { stroke-dasharray: 420 1000; animation: draw 500ms ease-in-out backwards; }
+    .signature :global(path:nth-child(2)) { animation-delay: 200ms; }
+    .signature :global(path:nth-child(3)) { animation-delay: 500ms; }
+    .signature :global(path:nth-child(4)) { animation-delay: 800ms; }
+    .signature :global(path:nth-child(5)) { animation-delay: 1200ms; }
+    .signature :global(path:nth-child(1)) { animation-delay: 1700ms; animation-duration: 700ms; }
+  }
+  @keyframes draw {
+    0% { stroke-dashoffset: 420; opacity: 0; }
+    1% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
 </style>

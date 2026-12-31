@@ -12,10 +12,14 @@ const { Content } = await render(entry);
 <Base title={title} description={summary}>
   <article class="wrap">
     <div class="page-head stack">
+      <p><a href="/services/">See all my work</a></p>
       <h1>{title}</h1>
       <p class="muted">{label}</p>
       {url && <p><a class="button" href={url}>{linkLabel ?? `Visit ${title}`}</a></p>}
     </div>
-    <div class="stack"><Content /></div>
+    <div class="stack body"><Content /></div>
   </article>
 </Base>
+<style>
+  .body :global(img) { display: block; width: 100%; max-width: 37rem; height: auto; }
+</style>
