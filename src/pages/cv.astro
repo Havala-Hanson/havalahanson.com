@@ -1,0 +1,203 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const education = [
+  { what: 'Geographic Information Systems Certificate', where: 'Portland Community College', when: 'In progress' },
+  { what: 'Ph.D., Statistics and Policy in Education', where: 'University of Alaska Fairbanks', when: '2016–2019', note: 'Dissertation: Paving the road to college: Impacts of Washington state policy on improving equitable participation in dual credit courses' },
+  { what: 'M.A., Urban Education Policy', where: 'Brown University, Providence, RI', when: '2009–2010' },
+  { what: 'B.S., English and Spanish Education', where: 'University of Wisconsin–Whitewater', when: '2001–2005' },
+];
+
+const jobs = [
+  { role: 'Advisor', org: 'Lumecon', when: '2026–present', did: [
+    'Advise on data governance, security, and research operations for Lumecon and its data and research service, Cedar Press',
+  ] },
+  { role: 'Founder', org: 'Evergreen Analytics LLC', when: '2023–present', did: [
+    'Design and conduct large, longitudinal and small, short-term experimental, quasi-experimental, and mixed-methods impact, implementation, and cost studies',
+    'Support agencies and organizations across the public, private, and nonprofit sectors to create evaluation plans, conduct research, and build longitudinal cross-agency data systems',
+    'Integrate descriptive analyses with custom-developed and implemented machine learning, natural language processing, and Bayesian models to address questions within complex implementation environments and data ecosystems',
+    'Conduct geospatial analysis to visualize community strengths and challenges and support equitable policy and program decision-making',
+    'Transform findings from rigorous analysis into helpful insights for practical and policy decision-making',
+    'Support software application development from discovery phases through production',
+    'Plan and conduct research in Spanish and English',
+    'Extend the capacity of small to mid-size firms to grow their businesses by adding specialized expertise to their teams',
+    'Provide technical and grant writing services',
+  ] },
+  { role: 'Manager, Planning and Analysis', org: 'Northwest Energy Efficiency Alliance', when: '2021–2024', did: [
+    'Supervised a team of analysts to deliver timely market intelligence for a large and diverse portfolio of efficient technologies',
+    'Brought an equity lens to market transformation efforts with the goal of prioritizing energy savings and health benefits for historically marginalized communities',
+    'Determined the cost-effectiveness of program measures across multiple scenarios',
+    'Supported market transformation through strategic data analysis presented via easy-to-understand reports, presentations, and data visualizations',
+    'Wrote and presented policy briefs for regional utility partners to inform investment decisions',
+    'Coached cross-functional team members to develop clear logic models and conduct cycles of inquiry to collect, interpret, and use data to track progress toward intended outcomes',
+    'Developed creative solutions for measuring energy savings generated from efficiency improvements to technology and standards of practice within complex, integrated systems',
+    'Leveraged qualitative and quantitative data paired with sophisticated statistical methods to forecast market adoption trends with and without program intervention',
+    'Collaboratively directed RFP development, contractor selection, and management for data, research, and evaluation projects',
+    'Anticipated data needs for program strategy and organized the creation of data warehouses centered around a research agenda',
+  ] },
+  { role: 'Manager, Research Operations', org: 'Education Northwest, Portland, OR', when: '2012–2021', did: [
+    'Managed multiple research and evaluation projects, ranging from short-term discrete evaluations to complex, long-term, and multi-stakeholder research and evaluation studies',
+    'Drew from an extensive base of research strategies to apply creative solutions to analytic challenges, including quasi-experimental, descriptive, and mixed-methods designs',
+    'Built large, longitudinal datasets that merged data from multiple state agencies, including state labor, corrections, and health and human services agencies, university systems, and local and state education agencies to enable complex questions to be addressed with comprehensive data',
+    'Led organizational efforts to develop and maintain systems and procedures to secure sensitive data according to privacy laws and institutional review board requirements',
+    'Developed and integrated systems of quality control to produce high-quality and replicable studies, reports, and products',
+    'Collaborated with education agencies, institutions of higher education, and community organizations to synthesize initiatives into theories of action, build logic models to frame research agendas, and design evaluations and studies that inform priority areas in policy and practice',
+    'Supervised and mentored diverse teams of researchers to efficiently analyze and integrate quantitative and qualitative data and to distill results and build compelling data narratives for a variety of audiences and purposes',
+    'Built capacity for practitioners to use data and evidence for continuous improvement through targeted coaching and training',
+    'Employed a culturally responsive approach to research and evaluation that prioritized equity throughout the research process and focused implications on achieving equitable program and policy outcomes',
+    'Presented evaluation and study findings to clients and public audiences in ways that are easy for people unfamiliar with research to understand and use',
+    'Developed interactive tools and data visualizations to help industry leaders, public stakeholders, and policymakers use data and research evidence',
+    'Regularly secured federal, state, and foundation funding for regional and national research and evaluation projects ($35,000–$2,200,000 per contract)',
+  ] },
+  { role: 'Senior Research Analyst', org: 'Center for Education Policy Research, Harvard University, Cambridge, MA', when: '2010–2012', did: [
+    'Designed and built toolkits to teach analysts how to manage longitudinal data, conduct analyses, and gain a foundational knowledge of statistical programming',
+    'Applied focused descriptive analyses and advanced quasi-experimental research methodologies to address partners’ data and evidence needs',
+    'Provided analytic training and coaching to educators, leaders, and policymakers on applied research methods, conceptual understanding of advanced analytical techniques, and effective group communication',
+    'Educated partner agency leadership in data interpretation and presented research findings to public audiences',
+    'Facilitated discussions to amplify data use and overcome communication barriers within states and districts',
+    'Expanded relationships and analyses among state and district partner agencies',
+  ] },
+  { role: 'Research Analyst', org: 'Education Department, Brown University, Providence, RI', when: '2009–2010', did: [
+    'Analyzed the relationship between levels of autonomy, accountability, and choice and inequalities from the school to the global level over time using data from OECD’s Programme for International Student Assessment (PISA)',
+    'Managed and prepared statewide longitudinal datasets in Ohio, North Carolina, and South Dakota for the evaluation of the National Science Foundation’s Math and Science Partnership',
+    'Produced education finance policy briefs for the Commissioner of Education in Rhode Island',
+    'Evaluated student mobility and achievement in the charter and public sectors using data from the Colorado Department of Education',
+    'Designed and conducted bilingual (Spanish and English) qualitative research for Providence Full Service Community Schools on parent communication and involvement',
+  ] },
+  { role: 'Teacher', org: 'Milwaukee Public Schools, Milwaukee, WI', when: '2006–2009', did: [
+    'Taught five levels of Spanish, including IB courses and cross-categorical special education courses',
+    'Taught English night school and GED classes',
+    'Instructional Technology Leader: trained staff to incorporate software and technology into classes',
+    'Building Committee Leader: solved problems to improve school climate and operations',
+    'Learning Team Member: set and managed school-wide strategic teaching and learning initiatives',
+    'Milwaukee Teachers’ Education Association Building Representative: negotiated compromises between faculty and administration to improve the workplace environment',
+  ] },
+  { role: 'Teacher', org: 'Pius XI High School, Milwaukee, WI', when: '2005–2006', did: [
+    'Taught English Language and Literature',
+    'Established the forensics team',
+  ] },
+];
+
+const tools = [
+  { name: 'MDES Calculator', url: '/apps/mdes-calculator/', about: 'Free web app that helps researchers find the smallest effect a randomized trial can reliably detect, or the sample they need' },
+  { name: 'IndiHours', url: '/apps/indihours/', about: 'Free desktop app for freelancers to track time and expenses, create invoices, and run reports' },
+];
+
+// Publications come from src/content/publications/, plus these, which are listed only here.
+const more = [
+  { authors: 'Dyke, A., Hanson, H., Higgs, K., & Pratt, B.', year: 2014, title: 'Lessons learned from Oregon Teacher Incentive Fund districts: Developing evaluation, compensation, and professional development systems', venue: 'Education Northwest and the Chalkboard Project' },
+  { authors: 'Hanson, H.', year: 2014, title: 'Chalkboard Teacher Incentive Fund grant year 4 evaluation report', venue: 'Education Northwest' },
+  { authors: 'Hanson, H.', year: 2014, title: 'Chalkboard Teacher Incentive Fund grant year 3 evaluation report', venue: 'Education Northwest' },
+  { authors: 'Akey, T., Greenberg Motamedi, J., Hanson, H., Devine, J., & Fantz, T.', year: 2012, title: 'Chalkboard Teacher Incentive Fund grant year 2 evaluation report', venue: 'Education Northwest' },
+  { authors: 'Hanson, H. J.', year: 2012, title: 'Walking the tightrope between research and practice: Challenges of transforming data into knowledge, actionable strategies, and student achievement', venue: 'Voices in Urban Education, 33, 16–22', url: 'https://annenberg.brown.edu/sites/default/files/VUE33.pdf' },
+  { authors: 'Tyler, J. H., Jacob, B. A., Dougherty, S. M., Hanson, H. J., Fullerton, J. B., & Herlihy, C. M.', year: 2012, title: 'Are practice-based teacher evaluations and teacher effectiveness linked in TNTP’s Performance Assessment System?', venue: 'Center for Education Policy Research, Harvard University', url: 'https://cepr.harvard.edu/resource/are-practice-based-teacher-evaluations-and-teacher-effectiveness-linked-tntps-0' },
+  { authors: 'Hanson, H. J.', year: 2012, title: 'Learning about teacher effectiveness: Strategic Data Project human-capital diagnostic', venue: 'Center for Education Policy Research, Harvard University' },
+  { authors: 'Hanson, H. J.', year: 2011, title: 'Exploring postsecondary attainment: Strategic Data Project college-going diagnostic', venue: 'Center for Education Policy Research, Harvard University' },
+];
+const publications: { authors: string; year: number; title: string; venue: string; url?: string }[] =
+  [...(await getCollection('publications')).map((p) => p.data), ...more].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+
+const talks = [
+  ['Hanson, H.', 'Technology-enhanced supports for English learners', 'The Campaign for Grade-Level Reading and New America, virtual', 'November 11, 2025'],
+  ['Hanson, H., Barnes, K., & Dismuke, S.', 'Laying the foundation for successful mentoring: A three-part workshop for mentor teachers', 'Trainings for Boise State University mentor teachers, Boise, ID', 'September–October 2020'],
+  ['Hanson, H.', 'Evidence-based strategies for distance learning among American Indian communities: A focus on social-emotional learning and trauma-informed practices', 'Fall GEAR UP liaison meeting, Helena, MT', 'October 1, 2020'],
+  ['Hanson, H., & Carter, T.', 'Bright spots in teacher retention in Idaho: Promising strategies to attract and retain educators', 'Idaho School Boards Association annual convention, Coeur d’Alene, ID', 'November 6, 2019'],
+  ['Hanson, H.', 'Idaho’s educator landscape: How is the state’s teacher workforce responding to its students’ needs?', 'Idaho legislative open house, Boise, ID', 'January 22, 2018'],
+  ['Martinez-Wenzl, M., & Hanson, H.', 'Improving graduation rates for newcomer English learners', 'National Dropout Prevention Network Conference, Palm Springs, CA', 'October 24, 2017'],
+  ['Hanson, H.', 'Partnering to map trajectories into postsecondary education and careers: A research-practice partnership and state policy research alliance in the Northwest', 'American Educational Research Association annual meeting, San Antonio, TX', 'May 1, 2017'],
+  ['Hanson, H.', 'How well can we predict which English learners are most at risk of dropping out?', 'Poster, American Educational Research Association annual meeting, San Antonio, TX', 'April 30, 2017'],
+  ['Hanson, H.', 'Opportunities to soar: Advanced course enrollment and performance of students from different language backgrounds', 'Poster, American Educational Research Association annual meeting, San Antonio, TX', 'April 30, 2017'],
+  ['Hanson, H.', 'Advanced course enrollment and performance among English learners in Washington state', 'American Educational Research Association annual meeting, San Antonio, TX', 'April 28, 2017'],
+  ['Hanson, H.', 'Where are they now? Alaskan students’ postsecondary education and career experiences', 'Alaska Association of Career and Technical Education Conference', 'October 19, 2016'],
+  ['Nishioka, V., Pierson, A., & Hanson, H.', 'Leveraging research alliances to increase evidence-based policy decision making for educational equity', 'Poster, American Educational Research Association annual meeting, Washington, DC', 'April 12, 2016'],
+  ['Pierson, A., & Hanson, H.', 'Comparing postsecondary enrollment and persistence among rural and nonrural students in Oregon', 'American Educational Research Association annual meeting, Washington, DC', 'April 11, 2016'],
+  ['Hanson, H., & Pierson, A.', 'Alaskans’ pathways from high school to postsecondary education and employment', 'American Educational Research Association annual meeting, Washington, DC', 'April 8, 2016'],
+  ['Hanson, H.', 'How do Alaska students’ experiences and achievements in high school and beyond relate to early career employment and wages?', 'Alaska State Policy Research Alliance legislative briefing', 'December 9, 2015'],
+  ['Hanson, H.', 'Alaska Native students’ pathways from high school to higher education, employment, and postsecondary success', 'Tanana Chiefs Conference', 'November 10, 2015'],
+  ['Hanson, H.', 'Alaskans’ pathways from high school to higher education, employment, and postsecondary success', 'Alaska Association of Career and Technical Education Conference', 'October 20, 2015'],
+  ['Butler, S., & Hanson, H.', 'Using State Longitudinal Data Systems to conduct policy-relevant education research', 'Alaska CAN! Conference', 'March 18, 2015'],
+  ['Hanson, H.', 'Alaskans’ pathways from high school to higher education, employment, and postsecondary success', 'Alaska State Board of Education', 'December 4, 2014'],
+  ['Pratt, B., Hanson, H., Caropelo, F., Mathisen, J., & Parshall, K.', 'Lessons learned from Oregon Teacher Incentive Fund districts', 'COSA Conference', 'June 18, 2014'],
+  ['Frazelle, S., & Hanson, H.', 'Building mini P–20 data systems', 'Poster, American Evaluation Association conference, Washington, DC', 'October 2013'],
+];
+const stop = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
+---
+<Base title="CV" description="Education, experience, publications, and presentations of Havala Hanson, Ph.D.">
+  <article class="wrap">
+    <div class="page-head stack">
+      <h1>Curriculum vitae</h1>
+      <p class="screen"><a href="/#about">About me</a></p>
+    </div>
+
+    <section aria-labelledby="edu">
+      <h2 id="edu">Education</h2>
+      {education.map((e) => (
+        <div class="entry">
+          <p class="when">{e.when}</p>
+          <div>
+            <h3>{e.what}</h3>
+            <p>{e.where}</p>
+            {e.note && <p class="muted">{e.note}</p>}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="work">
+      <h2 id="work">Professional experience</h2>
+      {jobs.map((j) => (
+        <div class="entry">
+          <p class="when">{j.when}</p>
+          <div>
+            <h3>{j.role}</h3>
+            <p>{j.org}</p>
+            <ul>{j.did.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="tools">
+      <h2 id="tools">Software and tools</h2>
+      <ul class="refs">
+        {tools.map((t) => <li><a href={t.url}>{t.name}</a>. {t.about}.</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="pubs">
+      <h2 id="pubs">Selected publications</h2>
+      <ul class="refs">
+        {publications.map((p) => (
+          <li>{p.authors} ({p.year}). {p.url ? <a href={p.url}>{p.title}</a> : p.title}{/[?!]$/.test(p.title) ? ' ' : '. '}{stop(p.venue)}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="talks">
+      <h2 id="talks">Selected presentations</h2>
+      <ul class="refs">
+        {talks.map(([who, title, event, date]) => <li>{who} {stop(title)} {event}. {date}.</li>)}
+      </ul>
+    </section>
+
+    <p class="screen"><a class="button" href="/contact/">Start a conversation</a></p>
+  </article>
+</Base>
+<style>
+  section { margin-bottom: var(--s8); }
+  h3 { font-size: 1.25rem; }
+  .entry { margin-top: var(--s6); }
+  .entry p, .entry li, .refs { font-size: 1rem; }
+  .when { font-weight: 600; }
+  .entry ul { margin-top: var(--s3); padding-left: 1.2em; }
+  .entry li + li { margin-top: var(--s1); }
+  .refs { margin-top: var(--s5); padding: 0; list-style: none; display: grid; gap: var(--s4); }
+  .refs li { max-width: 75ch; padding-left: 1.5rem; text-indent: -1.5rem; }
+  @media (min-width: 40rem) { .entry { display: grid; grid-template-columns: 9rem 1fr; column-gap: var(--s5); } }
+  @media print {
+    :global(body > header), :global(body > footer), .screen { display: none; }
+    h3, .when { break-after: avoid; }
+    .refs li { break-inside: avoid; }
+  }
+</style>

@@ -20,4 +20,5 @@ who: Freelancer, Researcher, Policymaker, Organization leader, Planner.
 image and alt are optional, and always go together. Pictures go in src/assets/board/, landscape, at least 1200 pixels wide.
 placeholder is a note shown instead of a picture, only in the local preview.
 For a report that is also in src/content/publications/, use publication: its-file-name instead of url, so it isn't listed twice.
+To link the card somewhere other than the report, such as a page about the whole study, include both.
 Publications with matching tags are added to the list of links automatically.

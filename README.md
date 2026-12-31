@@ -22,6 +22,7 @@ npm run dev
 | Resources | `src/content/resources/`, one Markdown file each (format in its `README.txt`) |
 | Projects on Products & Services | `src/content/projects/`, one Markdown file each (format in its `README.txt`) |
 | Homepage and About text | `src/pages/index.astro` |
+| CV | `src/pages/cv.astro` (most publications come from `src/content/publications/`). Leave out home address, phone, and email. |
 | Homepage illustration | `src/components/HillScene.astro` |
 | Client references | `src/content/references/`, one Markdown file each (format in its `README.txt`) |
 | Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
