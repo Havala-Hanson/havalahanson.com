@@ -4,5 +4,6 @@ authors: "Hanson, H., & Bates, L."
 year: 2025
 venue: "Annenberg Institute at Brown University (EdWorkingPaper 25-1311)"
 sectors: [Education]
+who: [Researcher, Organization leader]
 url: https://edworkingpapers.com/ai25-1311
 ---

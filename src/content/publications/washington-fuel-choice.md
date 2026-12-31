@@ -4,4 +4,5 @@ authors: "Hanson, H."
 year: 2021
 venue: "Northwest Energy Efficiency Alliance"
 sectors: [Energy]
+who: [Policymaker, Planner]
 ---

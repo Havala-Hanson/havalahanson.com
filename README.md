@@ -20,7 +20,7 @@ npm run dev
 | Apps | `src/content/apps/`, one Markdown file each |
 | MDES Calculator | Don't edit `public/mdes/`. It's built in another repository; replace the whole folder with a new build. |
 | Resources | `src/content/resources/`, one Markdown file each (format in its `README.txt`) |
-| Projects I'm part of | `src/content/affiliations/`, one Markdown file each |
+| Projects on Products & Services | `src/content/projects/`, one Markdown file each (format in its `README.txt`) |
 | Client references | `src/content/references/`, one Markdown file each (format in its `README.txt`) |
 | Publications | `src/content/publications/`, one Markdown file each (format in its `README.txt`) |
 | Contact email, form, navigation | `src/site.ts` |

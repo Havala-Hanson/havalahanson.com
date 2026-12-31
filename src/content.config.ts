@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -16,16 +16,27 @@ const apps = defineCollection({
   }),
 });
 
-const affiliations = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/affiliations' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    label: z.string(), // role
-    order: z.number(),
-    url: z.url(),
-    linkLabel: z.string().optional(),
-  }),
+// Answers to "Who are you?" on /services/.
+const who = z.array(z.enum(['Freelancer', 'Researcher', 'Policymaker', 'Organization leader', 'Planner']));
+
+// Cards and links on /services/. Format in src/content/projects/README.txt.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      headline: z.string(),
+      name: z.string(),
+      url: z.string().optional(),
+      publication: reference('publications').optional(), // used instead of url
+      image: image().optional(),
+      alt: z.string().optional(),
+      placeholder: z.string().optional(), // shown only in local preview
+      fields: z.array(z.enum(['Economics', 'Education', 'Energy'])),
+      products: z.array(z.enum(['Apps', 'Data', 'Research publications', 'Maps and data viz'])).min(1),
+      who: who.min(1),
+      featured: z.boolean(),
+      order: z.number(),
+    }).refine((p) => !p.image === !p.alt, 'image and alt go together'),
 });
 
 const resources = defineCollection({
@@ -59,9 +70,10 @@ const publications = defineCollection({
     year: z.number(),
     venue: z.string(),
     sectors: z.array(z.enum(['Economics', 'Energy', 'Education', 'Methods'])).min(1), // one or more; the filter on /publications/ uses these
+    who: who.default([]),
     url: z.url().optional(),
     note: z.string().optional(),
   }),
 });
 
-export const collections = { apps, affiliations, resources, references, publications };
+export const collections = { apps, projects, resources, references, publications };
