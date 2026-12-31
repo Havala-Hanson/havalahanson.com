@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Validation | MDES Calculator</title>
+    <meta name="description" content="How the MDES Calculator is checked against PowerUpR and simulated trials." />
+    <link rel="canonical" href="https://havalahanson.com/mdes/validation.html" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2376263e'/><path d='M6 8c3 12 9 15 20 16' fill='none' stroke='%23faf5eb' stroke-width='3' stroke-linecap='round'/></svg>" />
+    <link rel="stylesheet" href="./assets/index-C_FyZ_e_.css" />
+  </head>
+  <body class="doc">
+    <nav class="site"><a href="./">Back to the MDES Calculator</a></nav>
+    <main><h1>Validation</h1>
+<p>The calculator uses the formulas in Dong and Maynard (2013). We checked it three ways: against that paper, against the PowerUpR package, and against simulated trials.</p>
+<p><strong>Result:</strong> MDES, confidence limits, degrees of freedom and power match PowerUpR 1.1.0 in all 400 test cases, for all eight designs. Required sample sizes differ on purpose, for the reasons below.</p>
+<h2>1. Against PowerUpR</h2>
+<p><a href="./validation/generate_powerupr_fixtures.R.txt"><code>generate_powerupr_fixtures.R</code></a> runs PowerUpR on 50 sets of inputs per design. They vary sample sizes, ICCs, R², covariates, treatment split, alpha, power, and one- and two-tailed tests. The Python and TypeScript engines are each tested against the <a href="./validation/powerupr_1.1.0.csv">saved output</a>.</p>
+<div class="wide" role="region" aria-label="Table: Against PowerUpR" tabindex="0"><table>
+<thead>
+<tr>
+<th>This calculator</th>
+<th>PowerUpR function</th>
+<th>Dong &amp; Maynard (2013)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IRA</td>
+<td><code>mdes.ira</code></td>
+<td>Model 1.0</td>
+</tr>
+<tr>
+<td>BIRA2_1c</td>
+<td><code>mdes.bira2c1</code></td>
+<td>Model 2.1</td>
+</tr>
+<tr>
+<td>BIRA2_1f</td>
+<td><code>mdes.bira2f1</code></td>
+<td>Model 2.2</td>
+</tr>
+<tr>
+<td>BIRA2_1r</td>
+<td><code>mdes.bira2r1</code></td>
+<td>Model 2.3</td>
+</tr>
+<tr>
+<td>CRA2_2r</td>
+<td><code>mdes.cra2r2</code></td>
+<td>Model 3.1</td>
+</tr>
+<tr>
+<td>CRA3_3r</td>
+<td><code>mdes.cra3r3</code></td>
+<td>Model 3.2</td>
+</tr>
+<tr>
+<td>BCRA3_2f</td>
+<td><code>mdes.bcra3f2</code></td>
+<td>Model 4.1</td>
+</tr>
+<tr>
+<td>BCRA3_2r</td>
+<td><code>mdes.bcra3r2</code></td>
+<td>Model 4.2</td>
+</tr>
+</tbody></table></div>
+<p>The saved output came from the PowerUpR 1.1.0 source (GitHub mirror of CRAN), run in R 4.6.0 through WebR.</p>
+<h2>2. Against simulated trials</h2>
+<p>Agreement with PowerUpR would not reveal an error we both share, so <a href="./validation/simulate.py.txt"><code>simulate.py</code></a> checks the formulas independently. It simulates 20,000 trials per case and analyzes each one.</p>
+<div class="wide" role="region" aria-label="Table: Against simulated trials" tabindex="0"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th>df</th>
+<th>SE: formula</th>
+<th>SE: simulated</th>
+<th>False positives</th>
+<th>Power at MDES: exact</th>
+<th>simulated</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IRA</td>
+<td>98</td>
+<td>0.2041</td>
+<td>0.2048</td>
+<td>5.0%</td>
+<td>80.0%</td>
+<td>80.1%</td>
+</tr>
+<tr>
+<td>BIRA2_1c</td>
+<td>71</td>
+<td>0.2000</td>
+<td>0.2006</td>
+<td>5.0%</td>
+<td>80.0%</td>
+<td>80.3%</td>
+</tr>
+<tr>
+<td>BIRA2_1f</td>
+<td>64</td>
+<td>0.2041</td>
+<td>0.2032</td>
+<td>4.9%</td>
+<td>80.0%</td>
+<td>80.2%</td>
+</tr>
+<tr>
+<td>BIRA2_1r</td>
+<td>11</td>
+<td>0.1354</td>
+<td>0.1358</td>
+<td>5.0%</td>
+<td>80.0%</td>
+<td>80.2%</td>
+</tr>
+<tr>
+<td>CRA2_2r</td>
+<td>18</td>
+<td>0.2191</td>
+<td>0.2182</td>
+<td>4.9%</td>
+<td>80.0%</td>
+<td>79.9%</td>
+</tr>
+<tr>
+<td>CRA2_2r</td>
+<td>4</td>
+<td>0.4000</td>
+<td>0.4007</td>
+<td>5.0%</td>
+<td>79.1%</td>
+<td>79.6%</td>
+</tr>
+<tr>
+<td>CRA3_3r</td>
+<td>14</td>
+<td>0.2282</td>
+<td>0.2295</td>
+<td>5.3%</td>
+<td>80.0%</td>
+<td>79.9%</td>
+</tr>
+<tr>
+<td>BCRA3_2f</td>
+<td>16</td>
+<td>0.1871</td>
+<td>0.1862</td>
+<td>4.9%</td>
+<td>80.0%</td>
+<td>80.2%</td>
+</tr>
+<tr>
+<td>BCRA3_2r</td>
+<td>11</td>
+<td>0.1354</td>
+<td>0.1358</td>
+<td>5.1%</td>
+<td>80.0%</td>
+<td>80.1%</td>
+</tr>
+</tbody></table></div>
+<p>The simulations use balanced data, normal outcomes and no covariates (apart from block indicators). They do not test the R² terms for other covariates.</p>
+<h2>3. Where we differ from PowerUpR</h2>
+<p><strong>Required sample size.</strong> We return the smallest whole number that reaches the target. PowerUpR 1.1.0 differs in two ways:</p>
+<ul>
+<li><strong>It rounds to the nearest whole number.</strong> In 179 of the 385 cases where it returned a size, that size narrowly or clearly missed the target MDES. In 5 more, the design is infeasible at the size returned. The largest misses are in very small designs, where one unit matters a lot.</li>
+<li><strong>Its search can stop early in very small designs.</strong> It stops if a trial value leaves no degrees of freedom. In 15 of 400 cases it returned no answer although a feasible one exists, and in 4 cases it returned more units than needed.</li>
+</ul>
+<p>For example, <code>mrss.bcra3r2(es=.4, power=.4, alpha=.1, rho2=.05, rho3=.22, omega3=.1, r21=.5, r22=.8, g3=2, n=25, J=6)</code> returns 80 blocks. By PowerUpR&#39;s own MDES function, 5 blocks reach the target.</p>
+<p>Very small samples are rarely good designs. The calculator warns when a treatment group would have less than one unit.</p>
+<h2>4. Shared conventions to know about</h2>
+<ul>
+<li><strong>Small samples.</strong> The standard MDES formula, used here and in PowerUpR, is an approximation when degrees of freedom are very low. The calculator shows the actual power when it is more than one point from the power requested.</li>
+<li><strong>Fixed and constant blocks.</strong> In BIRA2_1c and BIRA2_1f, the student-level R² includes variance explained by the blocks. In BCRA3_2f, that applies to the level-2 R², and the ICC is the two-level ICC. This follows Dong and Maynard (2013).</li>
+<li><strong>Binary outcomes.</strong> PowerUpR covers continuous outcomes only. We convert the MDES to percentage points by multiplying by √(p(1 − p)), where p is the rate without treatment. This is an approximation, and it has not been checked against PowerUpR or by simulation.</li>
+</ul>
+<h2>5. Sensitivity analysis</h2>
+<p>PowerUpR has no equivalent, so we test this part on its own. For each design, 60 random sets of ranges are drawn, and the MDES at 60 random points inside each set must fall between the best and worst cases reported.</p>
+<p>Two inputs need care, because raising them does not always move the MDES in one direction:</p>
+<ul>
+<li><strong>ICCs.</strong> A higher ICC usually raises the MDES, but it can lower it. This happens in blocked designs where effects vary little across blocks, or where covariates explain most of the variance between clusters. We try both ends of each ICC range.</li>
+<li><strong>Proportion treated.</strong> The MDES is smallest at 0.5. The best case uses the value closest to 0.5, and the worst case the value farthest from it.</li>
+</ul>
+<p>The best and worst cases assume every input is at its most or least favorable value at once, so they mark the limits of the ranges and are not a likely spread.</p>
+<h2>References</h2>
+<ul>
+<li>Bulus, M., Dong, N., Kelcey, B., &amp; Spybrook, J. (2021). <em>PowerUpR: Power analysis tools for multilevel randomized experiments</em>. R package version 1.1.0. <a href="https://CRAN.R-project.org/package=PowerUpR">https://CRAN.R-project.org/package=PowerUpR</a></li>
+<li>Dong, N., &amp; Maynard, R. (2013). PowerUp!: A tool for calculating minimum detectable effect sizes and minimum required sample sizes for experimental and quasi-experimental design studies. <em>Journal of Research on Educational Effectiveness, 6</em>(1), 24–67. <a href="https://doi.org/10.1080/19345747.2012.673143">https://doi.org/10.1080/19345747.2012.673143</a></li>
+</ul>
+</main>
+  </body>
+</html>

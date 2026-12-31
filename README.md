@@ -18,6 +18,7 @@ npm run dev
 | To change | Edit |
 |---|---|
 | Apps | `src/content/apps/`, one Markdown file each |
+| MDES Calculator | Don't edit `public/mdes/`. It's built in another repository; replace the whole folder with a new build. |
 | Resources | `src/content/resources/`, one Markdown file each (format in its `README.txt`) |
 | Projects I'm part of | `src/content/affiliations/`, one Markdown file each |
 | Client references | `src/content/references/`, one Markdown file each (format in its `README.txt`) |
@@ -36,6 +37,6 @@ An app or resource with body text gets its own page. Without it, the entry appea
 Exceptions:
 
 - **Photographs** in `src/assets/photos/` are © Kelly Mooney Photography and may not be reused.
-- **The MDES Calculator app** is kept in a separate repository and will be released under the PolyForm Noncommercial License.
+- **The MDES Calculator** in `public/mdes/` is under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). The libraries and fonts in it keep their own licenses, listed in [`public/mdes/third-party-licenses.txt`](public/mdes/third-party-licenses.txt).
 - **Publications** may belong to their publishers or to the clients they were written for. Their terms apply.
 - **Third-party software and fonts** keep their own licenses, including Astro (MIT), Inter, and Source Serif 4 (both SIL Open Font License 1.1).

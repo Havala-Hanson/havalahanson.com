@@ -1,0 +1,150 @@
+"""Check the MDES formulas by simulation, independently of PowerUpR.
+
+For each design this simulates student-level data, analyses every data set with
+the test the design implies, and asks three questions:
+
+  1. Does the formula's standard error match the spread of the estimates?
+  2. With no true effect, are about 5% of results significant?
+  3. When the true effect equals the MDES, does power match the exact value,
+     and how close is that to the 80% the user asked for?
+
+    python validation/simulate.py
+"""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mdes_engines.reference import mdes, power  # noqa: E402
+
+REPS, CHUNK = 20_000, 1_000
+rng = np.random.default_rng(2013)
+norm = lambda *shape: rng.standard_normal(shape, dtype=np.float32)
+
+
+def two_group(y, treated):
+    """Pooled two-sample t test on units along axis 1."""
+    a, b = y[:, treated], y[:, ~treated]
+    est = a.mean(1) - b.mean(1)
+    df = y.shape[1] - 2
+    s2 = (((a - a.mean(1, keepdims=True)) ** 2).sum(1)
+          + ((b - b.mean(1, keepdims=True)) ** 2).sum(1)) / df
+    return est, np.sqrt(s2 * (1 / treated.sum() + 1 / (~treated).sum()))
+
+
+def within_blocks(y, T):
+    """Fixed blocks with block-by-treatment terms. y: reps x blocks x units."""
+    a, b = y[:, :, T], y[:, :, ~T]
+    est = (a.mean(2) - b.mean(2)).mean(1)
+    sse = (((a - a.mean(2, keepdims=True)) ** 2).sum((1, 2))
+           + ((b - b.mean(2, keepdims=True)) ** 2).sum((1, 2)))
+    s2 = sse / (y.shape[1] * (y.shape[2] - 2))
+    return est, np.sqrt(s2 * (1 / T.sum() + 1 / (~T).sum()) / y.shape[1])
+
+
+def block_dummies(y, T):
+    """Fixed blocks with one common treatment effect."""
+    B, n = y.shape[1:]
+    t = T - T.mean()
+    yc = y - y.mean(2, keepdims=True)
+    sxx = B * (t ** 2).sum()
+    est = (yc * t).sum((1, 2)) / sxx
+    s2 = ((yc - est[:, None, None] * t) ** 2).sum((1, 2)) / (B * n - B - 1)
+    return est, np.sqrt(s2 / sxx)
+
+
+def block_differences(y, T):
+    """Random blocks: a one-sample t test on the block-specific effects."""
+    d = y[:, :, T].mean(2) - y[:, :, ~T].mean(2)
+    return d.mean(1), d.std(1, ddof=1) / np.sqrt(d.shape[1])
+
+
+half = lambda m, p=0.5: np.arange(m) < round(m * p)
+
+
+def ira(r, e, n, p, **_):
+    T = half(n, p)
+    return two_group(norm(r, n) + e * T, T)
+
+
+def bira(analyse, vary):
+    def run(r, e, n, J, p, rho2, omega=0, **_):
+        T = half(n, p)
+        effect = e
+        if vary == "random":
+            effect = e + np.sqrt(rho2 * omega) * norm(r, J, 1)
+        elif vary == "fixed":  # block effects differ but average to e
+            effect = e + 0.3 * np.linspace(-1, 1, J, dtype=np.float32)[None, :, None]
+        y = np.sqrt(rho2) * norm(r, J, 1) + np.sqrt(1 - rho2) * norm(r, J, n)
+        return analyse(y + effect * T, T)
+    return run
+
+
+def cra2(r, e, n, J, p, rho2, **_):
+    T = half(J, p)
+    y = np.sqrt(rho2) * norm(r, J) + np.sqrt(1 - rho2) * norm(r, J, n).mean(2)
+    return two_group(y + e * T, T)
+
+
+def cra3(r, e, n, J, K, p, rho2, rho3, **_):
+    T = half(K, p)
+    y = (np.sqrt(rho3) * norm(r, K) + np.sqrt(rho2) * norm(r, K, J).mean(2)
+         + np.sqrt(1 - rho2 - rho3) * norm(r, K, J, n).mean((2, 3)))
+    return two_group(y + e * T, T)
+
+
+def bcra3f(r, e, n, J, K, p, rho2, **_):
+    T = half(J, p)
+    y = np.sqrt(rho2) * norm(r, K, J) + np.sqrt(1 - rho2) * norm(r, K, J, n).mean(3)
+    effect = e + 0.3 * np.linspace(-1, 1, K, dtype=np.float32)[None, :, None]
+    return within_blocks(y + effect * T, T)
+
+
+def bcra3r(r, e, n, J, K, p, rho2, rho3, omega, **_):
+    T = half(J, p)
+    y = (np.sqrt(rho3) * norm(r, K, 1) + np.sqrt(rho2) * norm(r, K, J)
+         + np.sqrt(1 - rho2 - rho3) * norm(r, K, J, n).mean(3))
+    return block_differences(y + (e + np.sqrt(rho3 * omega) * norm(r, K, 1)) * T, T)
+
+
+# For constant and fixed blocks r21 = rho2: the blocks explain that share.
+CASES = [
+    ("IRA", ira, dict(n=100, p=0.4)),
+    ("BIRA2_1c", bira(block_dummies, None), dict(n=10, J=8, p=0.5, rho2=0.2, r21=0.2)),
+    ("BIRA2_1f", bira(within_blocks, "fixed"), dict(n=10, J=8, p=0.4, rho2=0.2, r21=0.2)),
+    ("BIRA2_1r", bira(block_differences, "random"), dict(n=20, J=12, p=0.5, rho2=0.2, omega=0.3)),
+    ("CRA2_2r", cra2, dict(n=20, J=20, p=0.5, rho2=0.2)),
+    ("CRA2_2r", cra2, dict(n=20, J=6, p=0.5, rho2=0.2)),
+    ("CRA3_3r", cra3, dict(n=10, J=3, K=16, p=0.5, rho2=0.1, rho3=0.15)),
+    ("BCRA3_2f", bcra3f, dict(n=10, J=4, K=8, p=0.5, rho2=0.2)),
+    ("BCRA3_2r", bcra3r, dict(n=10, J=4, K=12, p=0.5, rho2=0.1, rho3=0.15, omega=0.3)),
+]
+
+
+def main() -> int:
+    print("| Design | df | SE: formula | SE: simulated | False positives | "
+          "Power at MDES: exact | simulated |\n|---|---|---|---|---|---|---|")
+    bad = 0
+    for code, sim, x in CASES:
+        engine = {k: v for k, v in x.items() if not (code[:4] == "BIRA" and code[-1] in "cf" and k == "rho2")}
+        r = mdes(code, **engine)
+        crit = stats.t.ppf(0.975, r.df)
+        out = []
+        for e in (0.0, r.mdes):
+            est, se = (np.concatenate(v) for v in
+                       zip(*(sim(CHUNK, e, **x) for _ in range(REPS // CHUNK))))
+            out.append((est.std(), (np.abs(est / se) > crit).mean()))
+        exact = power(code, r.mdes, **engine)
+        ok = (abs(out[0][0] / r.se - 1) < 0.02 and abs(out[0][1] - 0.05) < 0.007
+              and abs(out[1][1] - exact) < 0.013)
+        bad += not ok
+        print(f"| {code} | {r.df:g} | {r.se:.4f} | {out[0][0]:.4f} | {out[0][1]:.1%} | "
+              f"{exact:.1%} | {out[1][1]:.1%} |{'' if ok else ' <-- MISMATCH'}")
+    return bad
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

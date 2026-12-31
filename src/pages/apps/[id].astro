@@ -14,9 +14,8 @@ const { Content } = await render(entry);
     <div class="page-head stack">
       <h1>{title}</h1>
       <p class="muted">{label}</p>
+      {url && <p><a class="button" href={url}>{linkLabel ?? `Visit ${title}`}</a></p>}
     </div>
     <div class="stack"><Content /></div>
-    {url && <p class="out"><a class="button" href={url}>{linkLabel ?? `Visit ${title}`}</a></p>}
   </article>
 </Base>
-<style>.out { margin-top: var(--s6); }</style>

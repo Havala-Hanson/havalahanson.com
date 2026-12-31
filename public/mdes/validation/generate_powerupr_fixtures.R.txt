@@ -1,0 +1,79 @@
+# Generates tests/fixtures/powerupr_1.1.0.csv by running PowerUpR itself.
+#
+#   # CRAN archived PowerUpR in March 2026; version 1.1.0 installs from the archive.
+#   install.packages("https://cran.r-project.org/src/contrib/Archive/PowerUpR/PowerUpR_1.1.0.tar.gz",
+#                    repos = NULL, type = "source")
+#   Rscript validation/generate_powerupr_fixtures.R
+#
+# Only PowerUpR's numerical OUTPUT is stored here. PowerUpR is GPL (>= 3) and
+# none of its source code is included in this repository.
+#
+# Bulus, M., Dong, N., Kelcey, B., & Spybrook, J. (2021). PowerUpR: Power
+# Analysis Tools for Multilevel Randomized Experiments. R package version 1.1.0.
+# https://CRAN.R-project.org/package=PowerUpR
+
+if (!exists("mdes.ira")) library(PowerUpR)
+if (!exists("out_file")) out_file <- "tests/fixtures/powerupr_1.1.0.csv"
+
+# For each design: PowerUpR suffix, the argument names it takes, and the unit
+# its sample-size routine solves for.
+designs <- list(
+  IRA      = list(fn = "ira",     size = "n",              solve = "n", pars = c("r21"), g = "g1"),
+  BIRA2_1c = list(fn = "bira2c1", size = c("n", "J"),      solve = "n", pars = c("r21"), g = "g1"),
+  BIRA2_1f = list(fn = "bira2f1", size = c("n", "J"),      solve = "n", pars = c("r21"), g = "g1"),
+  BIRA2_1r = list(fn = "bira2r1", size = c("n", "J"),      solve = "J", pars = c("rho2", "omega2", "r21", "r2t2"), g = "g2"),
+  CRA2_2r  = list(fn = "cra2r2",  size = c("n", "J"),      solve = "J", pars = c("rho2", "r21", "r22"), g = "g2"),
+  CRA3_3r  = list(fn = "cra3r3",  size = c("n", "J", "K"), solve = "K", pars = c("rho2", "rho3", "r21", "r22", "r23"), g = "g3"),
+  BCRA3_2f = list(fn = "bcra3f2", size = c("n", "J", "K"), solve = "J", pars = c("rho2", "r21", "r22"), g = "g2"),
+  BCRA3_2r = list(fn = "bcra3r2", size = c("n", "J", "K"), solve = "K", pars = c("rho2", "rho3", "omega3", "r21", "r22", "r2t3"), g = "g3")
+)
+cols <- c("n", "J", "K", "rho2", "rho3", "omega2", "omega3",
+          "r21", "r22", "r23", "r2t2", "r2t3", "g1", "g2", "g3")
+
+quiet <- function(expr) { sink(tempfile()); on.exit(sink()); suppressWarnings(expr) }
+pick <- function(x) x[sample.int(length(x), 1)]
+
+set.seed(20130101)
+rows <- list()
+for (code in names(designs)) {
+  d <- designs[[code]]
+  for (i in 1:50) {
+    first <- i == 1  # the first case of each design is a plain one
+    size <- list(n = if (code == "IRA") pick(c(20, 60, 200, 1000)) else pick(c(6, 10, 25, 60, 150)),
+                 J = if ("K" %in% d$size) pick(c(4, 6, 10)) else pick(c(6, 8, 14, 30, 80)),
+                 K = pick(c(6, 8, 15, 40)))[d$size]
+    pars <- list()
+    for (p in d$pars) {
+      pars[[p]] <- if (first) switch(substr(p, 1, 2), rh = .15, om = .20, 0)
+                   else if (startsWith(p, "rho")) pick(c(0.01, .05, .10, .22, .35))
+                   else if (startsWith(p, "omega")) pick(c(0, .10, .30, .60))
+                   else pick(c(0, .25, .50, .80))
+    }
+    g <- setNames(list(if (first) 0 else pick(0:2)), d$g)
+    common <- list(alpha = if (first) .05 else pick(c(.01, .05, .10)),
+                   two.tailed = if (first) TRUE else pick(c(TRUE, TRUE, FALSE)),
+                   p = if (first) .5 else pick(c(.5, .4, .33, .7)))
+    pow <- if (first) .80 else pick(c(.40, .70, .80, .90))
+    es <- if (first) .25 else pick(c(.15, .25, .40))
+    args <- c(size, pars, g, common)
+
+    m <- quiet(do.call(paste0("mdes.", d$fn), c(args, power = pow)))
+    w <- quiet(do.call(paste0("power.", d$fn), c(args, es = es)))
+    s <- tryCatch(quiet(do.call(paste0("mrss.", d$fn),
+           c(args[setdiff(names(args), d$solve)], es = es, power = pow))),
+           error = function(e) NULL)
+    mr <- if (is.null(s)) NA else s[[d$solve]]
+
+    vals <- setNames(rep(NA_real_, length(cols)), cols)
+    given <- unlist(c(size, pars, g)); vals[names(given)] <- given
+    rows[[length(rows) + 1]] <- data.frame(
+      design = code, as.list(vals), p = common$p, alpha = common$alpha,
+      two_tailed = common$two.tailed, power = pow, es = es,
+      df = m$df, mdes = m$mdes[1], ci_low = m$mdes[2], ci_high = m$mdes[3],
+      power_at_es = as.numeric(w$power), solve_for = d$solve, mrss = mr)
+  }
+}
+out <- do.call(rbind, rows)
+num <- vapply(out, is.numeric, TRUE)
+out[num] <- lapply(out[num], function(x) ifelse(is.na(x), "", formatC(x, digits = 15, format = "g")))
+write.csv(out, out_file, row.names = FALSE, quote = FALSE)
