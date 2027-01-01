@@ -9,9 +9,9 @@ const embedSrc = `https://tally.so/embed/${tallyFormId}?alignLeft=1&hideTitle=1&
   <div class="wrap">
     <div class="page-head stack">
       <h1>Contact</h1>
-      <p>Tell me what you're trying to learn or build, and when you need it.</p>
+      <p>Tell me what you’re trying to learn or build, and when you need it.</p>
       {contactEmail && <p>Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{tallyFormId && ' or use this form'}.</p>}
-      {!contactEmail && !tallyFormId && <p>Contact details are coming soon. For now, you can find me on <a href={site.github}>GitHub</a>.</p>}
+      {!contactEmail && !tallyFormId && <p>Contact details are coming soon. For now, you can find me on <a href={site.linkedin}>LinkedIn</a>.</p>}
     </div>
     {tallyFormId && (
       <div class="form-panel">

@@ -1,6 +1,6 @@
 ---
 headline: "Bring records, public data, and an economic model into one workflow"
-name: "Lumecon (I'm an advisor)"
+name: "Lumecon (I’m an advisor)"
 url: https://lumecon.ai/
 fields: [Economics]
 products: [Apps, Data]

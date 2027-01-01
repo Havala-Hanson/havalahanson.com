@@ -53,7 +53,7 @@ const cards = await Promise.all(picks.map(async (id) => {
         ))}
       </ul>
       <div class="foot">
-        <a href="/services/">See all my work</a>
+        <a href="/services/">See more examples</a>
       </div>
     </div>
     <Wave shape="dip" color="var(--bg)" />
@@ -68,7 +68,7 @@ const cards = await Promise.all(picks.map(async (id) => {
     <div>
       <h2 id="about-title">About me</h2>
       <p>I work for the greater good: for the planet and all its inhabitants. After working in the public, nonprofit, and private sectors, I started freelancing full time in 2024, lending my technical skills and drive to small firms.</p>
-      <p>My portfolio includes resources I've developed for freelancers, researchers, curious minds, and everyone doing good work. Many of them are free to use.</p>
+      <p>My portfolio includes resources I’ve developed for freelancers, researchers, curious minds, and everyone doing good work. Many of them are free to use.</p>
       <dl>
         <div><dt>Degrees</dt><dd>Ph.D. Statistics and Policy in Education</dd><dd>M.A. Urban Education Policy</dd><dd>B.S. English and Spanish Education</dd></div>
         <div><dt>Languages</dt><dd>English and Spanish</dd></div>
@@ -93,8 +93,7 @@ const cards = await Promise.all(picks.map(async (id) => {
     <p>Tell me what you’re working on. <span lang="es">Dime en qué te gustaría colaborar.</span></p>
     <div class="actions">
       <a class="button" href="/contact/">Start a conversation</a>
-      <a class="plain" href="https://www.linkedin.com/in/havala-hanson/">LinkedIn</a>
-      <a class="plain" href={site.github}>GitHub</a>
+      <a class="plain" href={site.linkedin}>LinkedIn</a>
     </div>
     </div>
   </section>
@@ -195,16 +194,17 @@ const cards = await Promise.all(picks.map(async (id) => {
     .card { transition: rotate 500ms ease-out, translate 500ms ease-out; }
     .card:is(:hover, :focus-visible) { rotate: 0deg; }
     .card.loose { rotate: calc(var(--tilt) * 5); translate: 0 -1.25rem; }
-    /* The signature draws once: the three uprights, the rising bar, then the arch. */
-    .signature :global(path) { stroke-dasharray: 420 1000; animation: draw 500ms ease-in-out backwards; }
+    /* The signature draws once: the three uprights, then the arch and the rising bar as one motion.
+       For those two, --len is the stroke's own length, so there is no pause at the turn, and the speeds match there. */
+    .signature :global(path) { stroke-dasharray: var(--len, 420) 1000; animation: draw 500ms ease-in-out backwards; }
     .signature :global(path:nth-child(2)) { animation-delay: 200ms; }
     .signature :global(path:nth-child(3)) { animation-delay: 500ms; }
     .signature :global(path:nth-child(4)) { animation-delay: 800ms; }
-    .signature :global(path:nth-child(5)) { animation-delay: 1200ms; }
-    .signature :global(path:nth-child(1)) { animation-delay: 1700ms; animation-duration: 700ms; }
+    .signature :global(path:nth-child(5)) { --len: 348; animation-delay: 1800ms; animation-duration: 670ms; animation-timing-function: ease-out; }
+    .signature :global(path:nth-child(1)) { --len: 312; animation-delay: 1200ms; animation-duration: 600ms; animation-timing-function: ease-in; }
   }
   @keyframes draw {
-    0% { stroke-dashoffset: 420; opacity: 0; }
+    0% { stroke-dashoffset: var(--len, 420); opacity: 0; }
     1% { opacity: 1; }
     100% { stroke-dashoffset: 0; opacity: 1; }
   }

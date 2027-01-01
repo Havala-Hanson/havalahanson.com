@@ -121,4 +121,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 .pill { display: inline-flex; align-items: center; min-height: 2.75rem; padding: var(--s2) var(--s5); border-radius: 999px; background: color-mix(in srgb, var(--link) 12%, var(--bg)); font: 600 1rem/1.25 var(--sans); text-decoration: none; }
 .pill, .pill:visited { color: var(--link); }
+/* High-contrast mode drops background colors, so mark the chosen filter with the system's own highlight. */
+@media (forced-colors: active) {
+  .pill[aria-pressed='true'] { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+}
 .pill:hover { background: color-mix(in srgb, var(--link) 22%, var(--bg)); text-decoration: underline; }

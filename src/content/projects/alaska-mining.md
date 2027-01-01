@@ -1,5 +1,5 @@
 ---
-headline: "Can short training start a mining career?"
+headline: "Can a short training program start a mining career?"
 name: "Alaska workforce study"
 publication: alaska-mining-careers
 image: ../../assets/board/alaska-mining-chart.png

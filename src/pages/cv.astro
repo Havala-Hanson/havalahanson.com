@@ -70,7 +70,7 @@ const jobs = [
     'Taught English night school and GED classes',
     'Instructional Technology Leader: trained staff to incorporate software and technology into classes',
     'Building Committee Leader: solved problems to improve school climate and operations',
-    'Learning Team Member: set and managed school-wide strategic teaching and learning initiatives',
+    'Learning Team Member: set and managed schoolwide strategic teaching and learning initiatives',
     'Milwaukee Teachers’ Education Association Building Representative: negotiated compromises between faculty and administration to improve the workplace environment',
   ] },
   { role: 'Teacher', org: 'Pius XI High School, Milwaukee, WI', when: '2005–2006', did: [
@@ -134,9 +134,9 @@ const stop = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
       <h2 id="edu">Education</h2>
       {education.map((e) => (
         <div class="entry">
+          <h3>{e.what}</h3>
           <p class="when">{e.when}</p>
           <div>
-            <h3>{e.what}</h3>
             <p>{e.where}</p>
             {e.note && <p class="muted">{e.note}</p>}
           </div>
@@ -148,9 +148,9 @@ const stop = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
       <h2 id="work">Professional experience</h2>
       {jobs.map((j) => (
         <div class="entry">
+          <h3>{j.role}</h3>
           <p class="when">{j.when}</p>
           <div>
-            <h3>{j.role}</h3>
             <p>{j.org}</p>
             <ul>{j.did.map((d) => <li>{d}</li>)}</ul>
           </div>
@@ -187,14 +187,16 @@ const stop = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
 <style>
   section { margin-bottom: var(--s8); }
   h3 { font-size: 1.25rem; }
-  .entry { margin-top: var(--s6); }
+  /* The heading comes first in the page so screen readers hear the dates after it; the dates still show first. */
+  .entry { display: grid; margin-top: var(--s6); }
+  .when { order: -1; }
   .entry p, .entry li, .refs { font-size: 1rem; }
   .when { font-weight: 600; }
   .entry ul { margin-top: var(--s3); padding-left: 1.2em; }
   .entry li + li { margin-top: var(--s1); }
   .refs { margin-top: var(--s5); padding: 0; list-style: none; display: grid; gap: var(--s4); }
   .refs li { max-width: 75ch; padding-left: 1.5rem; text-indent: -1.5rem; }
-  @media (min-width: 40rem) { .entry { display: grid; grid-template-columns: 9rem 1fr; column-gap: var(--s5); } }
+  @media (min-width: 40rem) { .entry { grid-template-columns: 9rem 1fr; column-gap: var(--s5); } .entry > div { grid-column: 2; } }
   @media print {
     :global(body > header), :global(body > footer), .screen { display: none; }
     h3, .when { break-after: avoid; }

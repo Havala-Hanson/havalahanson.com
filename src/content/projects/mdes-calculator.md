@@ -1,5 +1,5 @@
 ---
-headline: "Is your study big enough?"
+headline: "Is your study sample large enough to detect an effect?"
 name: "MDES Calculator"
 url: /apps/mdes-calculator/
 image: ../../assets/board/mdes-chart.png

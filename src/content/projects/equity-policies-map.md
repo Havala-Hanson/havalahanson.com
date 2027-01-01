@@ -1,5 +1,5 @@
 ---
-headline: "Equity policies cluster in metro areas"
+headline: "School district equity policies cluster in metro areas"
 name: "Interactive map"
 url: /resources/school-district-equity-policies/
 image: ../../assets/board/equity-map.jpg

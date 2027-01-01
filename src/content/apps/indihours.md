@@ -16,7 +16,7 @@ IndiHours is a small desktop app for people who bill by the hour and work for mo
 - Creates invoices from the work you choose.
 - Reports by month, year, or a date range you choose.
 - Keeps your data on your own computer, or in a folder you choose.
-- Runs on Windows and on Macs with Apple silicon.
+- Runs on Windows. A Mac version is in testing.
 
 ## Support IndiHours
 

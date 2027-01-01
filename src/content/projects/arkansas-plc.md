@@ -1,6 +1,6 @@
 ---
-headline: "Teacher teamwork raised math scores"
-name: "Arkansas evaluation (I led the impact study)"
+headline: "A schoolwide collaboration model raised math scores"
+name: "Arkansas PLC at Work® evaluation (Impact study lead)"
 url: https://educationnorthwest.org/insights/plc-work-arkansas-evaluation-implementation-impact-and-methodology
 publication: growing-together-arkansas
 image: ../../assets/board/arkansas-plc-schools.png

@@ -7,7 +7,7 @@
     <meta name="description" content="How the MDES Calculator is checked against PowerUpR and simulated trials." />
     <link rel="canonical" href="https://havalahanson.com/mdes/validation.html" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2376263e'/><path d='M6 8c3 12 9 15 20 16' fill='none' stroke='%23faf5eb' stroke-width='3' stroke-linecap='round'/></svg>" />
-    <link rel="stylesheet" href="./assets/index-C_FyZ_e_.css" />
+    <link rel="stylesheet" href="./assets/index-Bj7Y250F.css" />
   </head>
   <body class="doc">
     <nav class="site"><a href="./">Back to the MDES Calculator</a></nav>
@@ -174,7 +174,7 @@
 <h2>4. Shared conventions to know about</h2>
 <ul>
 <li><strong>Small samples.</strong> The standard MDES formula, used here and in PowerUpR, is an approximation when degrees of freedom are very low. The calculator shows the actual power when it is more than one point from the power requested.</li>
-<li><strong>Fixed and constant blocks.</strong> In BIRA2_1c and BIRA2_1f, the student-level R² includes variance explained by the blocks. In BCRA3_2f, that applies to the level-2 R², and the ICC is the two-level ICC. This follows Dong and Maynard (2013).</li>
+<li><strong>Fixed and constant blocks.</strong> In BIRA2_1c and BIRA2_1f, the individual-level R² includes variance explained by the blocks. In BCRA3_2f, that applies to the level-2 R², and the ICC is the two-level ICC. This follows Dong and Maynard (2013).</li>
 <li><strong>Binary outcomes.</strong> PowerUpR covers continuous outcomes only. We convert the MDES to percentage points by multiplying by √(p(1 − p)), where p is the rate without treatment. This is an approximation, and it has not been checked against PowerUpR or by simulation.</li>
 </ul>
 <h2>5. Sensitivity analysis</h2>

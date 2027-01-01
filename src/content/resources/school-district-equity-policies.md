@@ -12,7 +12,7 @@ embed: https://portlandcc.maps.arcgis.com/apps/instant/basic/index.html?appid=14
 
 ## About the data
 
-Equity policy data was webscraped from school district websites in 2022. A team of researchers developed a rubric to analyze policy components and classify policies according to a synthesis of the US Department of Education's effective policy components, race and racism consciousness, and critical policy elements.
+Equity policy data was web-scraped from school district websites in 2022. A team of researchers developed a rubric to analyze policy components and classify policies according to a synthesis of the U.S. Department of Education's effective policy components, race and racism consciousness, and critical policy elements.
 
 ## Related study
 

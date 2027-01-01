@@ -1,6 +1,6 @@
 """Check the MDES formulas by simulation, independently of PowerUpR.
 
-For each design this simulates student-level data, analyses every data set with
+For each design this simulates individual-level data, analyses every data set with
 the test the design implies, and asks three questions:
 
   1. Does the formula's standard error match the spread of the estimates?

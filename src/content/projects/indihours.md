@@ -1,5 +1,5 @@
 ---
-headline: "Track time and invoice clients"
+headline: "A free app to track time, record expenses, and create invoices"
 name: "IndiHours"
 url: /apps/indihours/
 image: ../../assets/board/indihours-logo.png

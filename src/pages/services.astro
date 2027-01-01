@@ -78,16 +78,6 @@ const used = (key: 'field' | 'product' | 'who', option: string) => [...cards, ..
             </li>
           );
         })}
-        {/* Saved spot for the next project. Shows only in local preview. */}
-        {dev && (
-          <li class="next">
-            <div class="card">
-              <span class="pin" aria-hidden="true"></span>
-              <h3>Next project</h3>
-              <span class="name">Saved spot</span>
-            </div>
-          </li>
-        )}
       </ul>
       <p class="small credit">Map background: Esri, TomTom, Garmin, FAO, NOAA, USGS, EPA, USFWS.</p>
     </div>
@@ -203,7 +193,8 @@ const used = (key: 'field' | 'product' | 'who', option: string) => [...cards, ..
   $('.reset').addEventListener('click', () => {
     picked.clear();
     show();
-    buttons[0].el.focus();
+    // On phones the questions may be folded away, and hidden buttons can't take focus.
+    (finder.open ? buttons[0].el : finder.querySelector('summary')!).focus();
   });
 
   // Answers are kept in the address, so /services/?who=Researcher can be linked to.
@@ -262,8 +253,6 @@ const used = (key: 'field' | 'product' | 'who', option: string) => [...cards, ..
   .pins li:nth-child(7n + 6) .card, .pins li:nth-child(7n + 6) .card:visited { background: #76263e; color: #fff; }
   .pins li:nth-child(7n + 6) :is(.name, .tags) { color: #fff; }
   .pins li:nth-child(7n + 6) .pin { background: #faf5eb; border: 2px solid #76263e; }
-  .next .card .name { color: var(--text-2); }
-  li.next .card { color: var(--text); background: transparent; border: 2px dashed var(--border-ui); box-shadow: none; padding-block: var(--s7); text-align: center; }
 
   @media (min-width: 40rem) and (max-width: 55.99rem) {
     .pins ul { grid-template-columns: 1fr 1fr; align-items: start; }
